@@ -70,9 +70,7 @@
     .card-nocturne {
       position: relative;
       overflow: hidden;
-      background: linear-gradient(165deg, rgba(22, 19, 28, 0.84) 0%, rgba(11, 10, 15, 0.91) 100%);
-      backdrop-filter: blur(8px);
-      -webkit-backdrop-filter: blur(8px);
+      background: linear-gradient(165deg, rgba(22, 19, 28, 0.91) 0%, rgba(11, 10, 15, 0.96) 100%);
       border: 1px solid rgba(184, 163, 120, 0.28);
       border-radius: 2px !important;
       box-shadow: 0 16px 40px -12px rgba(0, 0, 0, 0.88), inset 0 0 0 1px rgba(184, 163, 120, 0.07);
@@ -135,8 +133,8 @@
     }
 
     @keyframes nocturneGlitterShimmer {
-      0%, 100% { opacity: 0.36; filter: brightness(1) contrast(1.06); }
-      50% { opacity: 0.54; filter: brightness(1.18) contrast(1.12); }
+      0%, 100% { opacity: 0.36; }
+      50% { opacity: 0.54; }
     }
 
     @keyframes magicCircleRotateCW {
@@ -150,8 +148,8 @@
     }
 
     @keyframes heroLogoFloat {
-      0%, 100% { transform: translateY(0px); filter: drop-shadow(0 12px 28px rgba(0, 0, 0, 0.85)) drop-shadow(0 0 18px rgba(184, 163, 120, 0.16)); }
-      50% { transform: translateY(-5px); filter: drop-shadow(0 18px 34px rgba(0, 0, 0, 0.92)) drop-shadow(0 0 26px rgba(226, 168, 184, 0.22)); }
+      0%, 100% { transform: translate3d(0, 0px, 0); }
+      50% { transform: translate3d(0, -5px, 0); }
     }
 
     .animate-marble-drift {
@@ -171,6 +169,7 @@
     }
     .animate-logo-float {
       animation: heroLogoFloat 7s ease-in-out infinite;
+      filter: drop-shadow(0 12px 28px rgba(0, 0, 0, 0.85)) drop-shadow(0 0 18px rgba(184, 163, 120, 0.16));
     }
 
     /* =========================================================================
@@ -651,172 +650,6 @@
     .font-normal {
       font-weight: 400 !important;
     }
-
-    /* =========================================================================
-       4-MODE RANDOM ATMOSPHERE SYSTEM (DEFAULT / MAGICAL / EVIL / NEUTRAL)
-       Applied site-wide via body[data-atmosphere-mode] on every page load
-       ========================================================================= */
-    :root {
-      --atmo-accent: #b8a378;
-      --atmo-accent-light: #d6c6a5;
-      --atmo-accent-rgb: 184, 163, 120;
-      --atmo-sub-rgb: 214, 198, 165;
-    }
-
-    body[data-atmosphere-mode="magical"] {
-      --atmo-accent: #e2a8b8;
-      --atmo-accent-light: #f4cdd8;
-      --atmo-accent-rgb: 226, 168, 184;
-      --atmo-sub-rgb: 244, 205, 216;
-      background-image:
-        radial-gradient(circle at 18% 12%, rgba(226, 168, 184, 0.14) 0%, transparent 48%),
-        radial-gradient(circle at 82% 24%, rgba(244, 205, 216, 0.09) 0%, transparent 46%),
-        radial-gradient(circle at 50% 85%, rgba(184, 163, 120, 0.05) 0%, transparent 52%),
-        linear-gradient(180deg, #0b080d 0%, #140d16 50%, #09070b 100%) !important;
-    }
-
-    body[data-atmosphere-mode="evil"] {
-      --atmo-accent: #b86b77;
-      --atmo-accent-light: #db8f9b;
-      --atmo-accent-rgb: 184, 107, 119;
-      --atmo-sub-rgb: 158, 56, 74;
-      background-image:
-        radial-gradient(circle at 20% 14%, rgba(184, 107, 119, 0.16) 0%, transparent 48%),
-        radial-gradient(circle at 84% 28%, rgba(138, 42, 59, 0.13) 0%, transparent 50%),
-        radial-gradient(circle at 50% 88%, rgba(184, 163, 120, 0.04) 0%, transparent 52%),
-        linear-gradient(180deg, #0a0608 0%, #150a0e 50%, #080507 100%) !important;
-    }
-
-    body[data-atmosphere-mode="neutral"] {
-      --atmo-accent: #8da4b8;
-      --atmo-accent-light: #b8cde0;
-      --atmo-accent-rgb: 141, 164, 184;
-      --atmo-sub-rgb: 184, 205, 224;
-      background-image:
-        radial-gradient(circle at 18% 12%, rgba(141, 164, 184, 0.14) 0%, transparent 48%),
-        radial-gradient(circle at 82% 24%, rgba(184, 205, 224, 0.09) 0%, transparent 48%),
-        radial-gradient(circle at 50% 85%, rgba(184, 163, 120, 0.04) 0%, transparent 52%),
-        linear-gradient(180deg, #07090d 0%, #0d1219 50%, #07090c 100%) !important;
-    }
-
-    body[data-atmosphere-mode="magical"] #ambientFactionWash {
-      background:
-        radial-gradient(circle at 20% 22%, rgba(226, 168, 184, 0.18) 0%, transparent 48%),
-        radial-gradient(circle at 82% 45%, rgba(244, 205, 216, 0.11) 0%, transparent 50%),
-        radial-gradient(circle at 50% 88%, rgba(226, 168, 184, 0.10) 0%, transparent 54%) !important;
-    }
-
-    body[data-atmosphere-mode="evil"] #ambientFactionWash {
-      background:
-        radial-gradient(circle at 20% 22%, rgba(184, 107, 119, 0.19) 0%, transparent 48%),
-        radial-gradient(circle at 82% 45%, rgba(140, 42, 58, 0.14) 0%, transparent 50%),
-        radial-gradient(circle at 50% 88%, rgba(184, 107, 119, 0.10) 0%, transparent 54%) !important;
-    }
-
-    body[data-atmosphere-mode="neutral"] #ambientFactionWash {
-      background:
-        radial-gradient(circle at 20% 22%, rgba(141, 164, 184, 0.17) 0%, transparent 48%),
-        radial-gradient(circle at 82% 45%, rgba(184, 205, 224, 0.11) 0%, transparent 50%),
-        radial-gradient(circle at 50% 88%, rgba(141, 164, 184, 0.10) 0%, transparent 54%) !important;
-    }
-
-    body[data-atmosphere-mode="magical"] #cursorNocturneGlow {
-      background: radial-gradient(
-        circle,
-        rgba(244, 205, 216, 0.14) 0%,
-        rgba(226, 168, 184, 0.08) 34%,
-        rgba(214, 198, 165, 0.03) 58%,
-        transparent 74%
-      );
-    }
-
-    body[data-atmosphere-mode="evil"] #cursorNocturneGlow {
-      background: radial-gradient(
-        circle,
-        rgba(219, 143, 155, 0.13) 0%,
-        rgba(184, 107, 119, 0.09) 34%,
-        rgba(138, 42, 59, 0.04) 58%,
-        transparent 74%
-      );
-    }
-
-    body[data-atmosphere-mode="neutral"] #cursorNocturneGlow {
-      background: radial-gradient(
-        circle,
-        rgba(184, 205, 224, 0.14) 0%,
-        rgba(141, 164, 184, 0.08) 34%,
-        rgba(214, 198, 165, 0.03) 58%,
-        transparent 74%
-      );
-    }
-
-    body[data-atmosphere-mode="magical"] #bgTexMarbleImg,
-    body[data-atmosphere-mode="magical"] #bgTexFlareImg {
-      filter: hue-rotate(-24deg) saturate(1.25);
-    }
-    body[data-atmosphere-mode="evil"] #bgTexMarbleImg,
-    body[data-atmosphere-mode="evil"] #bgTexFlareImg {
-      filter: hue-rotate(-40deg) saturate(1.35) brightness(0.92);
-    }
-    body[data-atmosphere-mode="neutral"] #bgTexMarbleImg,
-    body[data-atmosphere-mode="neutral"] #bgTexFlareImg {
-      filter: hue-rotate(155deg) saturate(1.1);
-    }
-
-    body[data-atmosphere-mode]:not([data-atmosphere-mode="default"]) .card-nocturne {
-      border-color: rgba(var(--atmo-accent-rgb), 0.34);
-      box-shadow: 0 16px 40px -12px rgba(0, 0, 0, 0.88), inset 0 0 0 1px rgba(var(--atmo-accent-rgb), 0.09);
-    }
-    body[data-atmosphere-mode]:not([data-atmosphere-mode="default"]) .card-nocturne:hover {
-      border-color: rgba(var(--atmo-accent-rgb), 0.68);
-      box-shadow: 0 20px 46px -10px rgba(0, 0, 0, 0.94), 0 0 26px -5px rgba(var(--atmo-accent-rgb), 0.24), inset 0 0 0 1px rgba(var(--atmo-accent-rgb), 0.22);
-    }
-    body[data-atmosphere-mode]:not([data-atmosphere-mode="default"]) .card-nocturne::after,
-    body[data-atmosphere-mode]:not([data-atmosphere-mode="default"]) .gate-card-shimmer::after {
-      background: linear-gradient(
-        90deg,
-        transparent 0%,
-        rgba(var(--atmo-sub-rgb), 0.04) 30%,
-        rgba(var(--atmo-accent-rgb), 0.14) 50%,
-        rgba(var(--atmo-sub-rgb), 0.12) 65%,
-        transparent 100%
-      );
-    }
-    body[data-atmosphere-mode]:not([data-atmosphere-mode="default"]) .salon-double-frame {
-      border-color: rgba(var(--atmo-accent-rgb), 0.46);
-      box-shadow:
-        0 30px 80px -20px rgba(0, 0, 0, 0.96),
-        0 0 40px -18px rgba(var(--atmo-accent-rgb), 0.22),
-        inset 0 0 0 6px rgba(8, 7, 11, 0.92),
-        inset 0 0 0 7px rgba(var(--atmo-accent-rgb), 0.26);
-    }
-    body[data-atmosphere-mode]:not([data-atmosphere-mode="default"]) .salon-corner-tl,
-    body[data-atmosphere-mode]:not([data-atmosphere-mode="default"]) .salon-corner-tr,
-    body[data-atmosphere-mode]:not([data-atmosphere-mode="default"]) .salon-corner-bl,
-    body[data-atmosphere-mode]:not([data-atmosphere-mode="default"]) .salon-corner-br {
-      border-color: var(--atmo-accent-light);
-    }
-    body[data-atmosphere-mode]:not([data-atmosphere-mode="default"]) .salon-nav-item::after {
-      background: linear-gradient(90deg, transparent, var(--atmo-accent-light), transparent);
-    }
-    body[data-atmosphere-mode]:not([data-atmosphere-mode="default"]) .ornament-divider::before,
-    body[data-atmosphere-mode]:not([data-atmosphere-mode="default"]) .ornament-divider::after {
-      background: linear-gradient(90deg, transparent, rgba(var(--atmo-accent-rgb), 0.56), transparent);
-    }
-    body[data-atmosphere-mode]:not([data-atmosphere-mode="default"]) .luxury-poster-frame {
-      border-color: rgba(var(--atmo-accent-rgb), 0.5);
-    }
-    body[data-atmosphere-mode]:not([data-atmosphere-mode="default"]) .luxury-poster-frame:hover {
-      border-color: rgba(var(--atmo-accent-rgb), 0.85);
-      box-shadow:
-        0 26px 60px -12px rgba(0, 0, 0, 0.98),
-        0 0 30px -5px rgba(var(--atmo-accent-rgb), 0.28),
-        inset 0 0 0 1px rgba(var(--atmo-accent-rgb), 0.3);
-    }
-    body[data-atmosphere-mode]:not([data-atmosphere-mode="default"]) #sec-home-main-stage svg {
-      filter: drop-shadow(0 0 18px rgba(var(--atmo-accent-rgb), 0.24));
-    }
-
   </style>
 </head>
 <body class="min-h-screen flex flex-col selection:bg-[#b8a378]/30 selection:text-[#ede5d5] relative">
@@ -830,26 +663,26 @@
     <div class="absolute inset-0 bg-[#070609]"></div>
 
     <!-- Texture 1: Dark Obsidian & Antique Gold Liquid Marble (Full-Screen Slow Drift) -->
-    <img id="bgTexMarbleImg" src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" alt=""
+    <img decoding="async" id="bgTexMarbleImg" src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" alt=""
          class="absolute inset-0 w-full h-full object-cover opacity-[0.26] mix-blend-screen animate-marble-drift">
 
     <!-- Texture 2: Cascading Gold Stardust Glitter from Top -->
-    <img id="bgTexGlitterImg" src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" alt=""
+    <img decoding="async" id="bgTexGlitterImg" src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" alt=""
          class="absolute top-0 inset-x-0 w-full h-[78vh] object-cover object-top opacity-[0.42] mix-blend-screen animate-glitter-shimmer"
          style="mask-image: linear-gradient(to bottom, rgba(0,0,0,0.95) 0%, rgba(0,0,0,0.5) 60%, transparent 100%); -webkit-mask-image: linear-gradient(to bottom, rgba(0,0,0,0.95) 0%, rgba(0,0,0,0.5) 60%, transparent 100%);">
 
     <!-- Texture 3: Diagonal Prism Light Leak (Left / Center Drift) -->
-    <img id="bgTexFlareImg" src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" alt=""
+    <img decoding="async" id="bgTexFlareImg" src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" alt=""
          class="absolute -left-16 top-[12%] w-[75vw] max-w-4xl h-[65vh] object-cover opacity-[0.28] mix-blend-screen animate-flare-a"
          style="mask-image: radial-gradient(ellipse at center, black 25%, transparent 75%); -webkit-mask-image: radial-gradient(ellipse at center, black 25%, transparent 75%);">
 
     <!-- Texture 4: Soft Amber-Rose Bokeh Light Leak (Bottom Right Drift) -->
-    <img id="bgTexBokehImg" src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" alt=""
+    <img decoding="async" id="bgTexBokehImg" src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" alt=""
          class="absolute -right-16 bottom-[4%] w-[75vw] max-w-4xl h-[65vh] object-cover opacity-[0.24] mix-blend-screen animate-flare-b"
          style="mask-image: radial-gradient(ellipse at center, black 25%, transparent 75%); -webkit-mask-image: radial-gradient(ellipse at center, black 25%, transparent 75%);">
 
     <!-- Subtle Three-Faction Ambient Color Wash (Sakura Pink / Wine Rose / Mist Blue) -->
-    <div id="ambientFactionWash" class="absolute inset-0 transition-all duration-700 bg-[radial-gradient(circle_at_18%_22%,rgba(226,168,184,0.07)_0%,transparent_45%),radial-gradient(circle_at_84%_48%,rgba(184,107,119,0.06)_0%,transparent_48%),radial-gradient(circle_at_50%_88%,rgba(141,164,184,0.06)_0%,transparent_52%)]"></div>
+    <div class="absolute inset-0 bg-[radial-gradient(circle_at_18%_22%,rgba(226,168,184,0.07)_0%,transparent_45%),radial-gradient(circle_at_84%_48%,rgba(184,107,119,0.06)_0%,transparent_48%),radial-gradient(circle_at_50%_88%,rgba(141,164,184,0.06)_0%,transparent_52%)]"></div>
 
     <!-- Theatrical Vignette Frame -->
     <div class="absolute inset-0 bg-[radial-gradient(ellipse_at_center,transparent_35%,rgba(5,4,7,0.82)_100%)]"></div>
@@ -862,7 +695,7 @@
   <div id="cursorNocturneGlow" class="hidden md:block" aria-hidden="true"></div>
 
   <!-- Top Salon Concierge Bar (Hotel Lounge Brass Crest Style) -->
-  <div class="relative z-30 bg-[#070609]/95 backdrop-blur-md border-b border-[#b8a378]/25 text-[11px] text-[#b0a898] py-2 px-4 sm:px-6">
+  <div class="relative z-30 bg-[#070609]/98 border-b border-[#b8a378]/25 text-[11px] text-[#b0a898] py-2 px-4 sm:px-6">
     <div class="max-w-[1360px] mx-auto flex flex-wrap items-center justify-between gap-2">
       <div class="flex items-center gap-3">
         <span class="font-display tracking-[0.28em] text-[#b8a378] uppercase hidden sm:inline">NOCTURNE SALON RIVELLIA</span>
@@ -871,10 +704,6 @@
         <span class="hidden md:inline-flex items-center gap-1.5 px-2 py-0.5 bg-[#14121b] border border-[#b8a378]/30 text-[10px] text-[#d6c6a5] tracking-wider">
           <span class="w-1.5 h-1.5 rounded-full bg-[#b8a378] animate-pulse"></span>
           <span>NOCTURNE RP SALON IN VRCHAT</span>
-        </span>
-        <span id="atmosphereModeBadge" class="inline-flex items-center gap-1.5 px-2 py-0.5 bg-[#14121b] border border-[#b8a378]/30 text-[10px] text-[#d6c6a5] tracking-wider" title="アクセスごとに4つの演出モードからランダムで適用されます">
-          <span id="atmosphereModeDot" class="w-1.5 h-1.5 rounded-full bg-[#b8a378] animate-pulse"></span>
-          <span id="atmosphereModeLabel">ATMOSPHERE : デフォルト</span>
         </span>
       </div>
       <div class="flex items-center gap-3">
@@ -906,7 +735,7 @@
       <!-- Brand Crest & Title -->
       <button id="brandHomeBtn" type="button" class="flex items-center gap-2.5 sm:gap-3 text-left group focus:outline-none shrink-0">
         <div class="relative p-0.5 bg-gradient-to-b from-[#d6c6a5]/60 via-[#b8a378]/30 to-[#8c7853]/60 shrink-0">
-          <img id="headerLogoImg" src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" alt="Rivellia Logo" class="w-10 h-10 sm:w-11 sm:h-11 object-cover bg-[#08070a] block">
+          <img decoding="async" id="headerLogoImg" src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" alt="Rivellia Logo" class="w-10 h-10 sm:w-11 sm:h-11 object-cover bg-[#08070a] block">
         </div>
         <div class="whitespace-nowrap">
           <div class="flex items-center gap-2">
@@ -1089,7 +918,7 @@
                 魔法少女と悪のノクターン・サロン ― リベリア。
               </p>
               <div class="w-12 h-[1px] bg-[#b8a378]/60 my-4"></div>
-              <p class="font-serif-jp text-xs sm:text-[13px] text-[#c7bfb0] leading-[1.95] max-w-sm bg-[#07060a]/55 backdrop-blur-[2px] p-3 border-l border-[#b8a378]/45">
+              <p class="font-serif-jp text-xs sm:text-[13px] text-[#c7bfb0] leading-[1.95] max-w-sm bg-[#07060a]/78 p-3 border-l border-[#b8a378]/45">
                 光が正しいわけでもなく、闇が間違っているわけでもない。<br>それぞれの在り方が「夜」として静かに並び立つ場所。
               </p>
             </div>
@@ -1109,7 +938,7 @@
                 武器も正義も、黒大理石の扉の外へ。
               </p>
               <div class="w-12 h-[1px] bg-[#d6c6a5]/60 my-4"></div>
-              <p class="font-serif-jp text-xs sm:text-[13px] text-[#c7bfb0] leading-[1.95] max-w-sm bg-[#07060a]/55 backdrop-blur-[2px] p-3 border-r border-[#d6c6a5]/45">
+              <p class="font-serif-jp text-xs sm:text-[13px] text-[#c7bfb0] leading-[1.95] max-w-sm bg-[#07060a]/78 p-3 border-r border-[#d6c6a5]/45">
                 一歩足を踏み入れれば、宿敵も隣人もただ一人の「夜の客」。<br>黄金の紋章が浮かぶエントランスが貴方を迎え入れる。
               </p>
             </div>
@@ -1129,7 +958,7 @@
                 無数の灯火が照らす、休戦と対話のメインステージ。
               </p>
               <div class="w-12 h-[1px] bg-[#e2a8b8]/60 my-4"></div>
-              <p class="font-serif-jp text-xs sm:text-[13px] text-[#c7bfb0] leading-[1.95] max-w-sm bg-[#07060a]/55 backdrop-blur-[2px] p-3 border-l border-[#e2a8b8]/45">
+              <p class="font-serif-jp text-xs sm:text-[13px] text-[#c7bfb0] leading-[1.95] max-w-sm bg-[#07060a]/78 p-3 border-l border-[#e2a8b8]/45">
                 深紅のベルベットと黄金のシャンデリアが織りなす幻想のサロン。<br>グラスを傾けながら、今宵だけの物語が幕を開ける。
               </p>
             </div>
@@ -1149,7 +978,7 @@
                 満天の星と小さな住人が見守る、秘密の特等席。
               </p>
               <div class="w-12 h-[1px] bg-[#8da4b8]/60 my-4"></div>
-              <p class="font-serif-jp text-xs sm:text-[13px] text-[#c7bfb0] leading-[1.95] max-w-sm bg-[#07060a]/55 backdrop-blur-[2px] p-3 border-r border-[#8da4b8]/45">
+              <p class="font-serif-jp text-xs sm:text-[13px] text-[#c7bfb0] leading-[1.95] max-w-sm bg-[#07060a]/78 p-3 border-r border-[#8da4b8]/45">
                 賑やかなホールの奥に広がる星空のドーム。<br>誰にも言えなかった本音も、ここでは優しい夜の余韻へと溶けていく。
               </p>
             </div>
@@ -1169,7 +998,7 @@
                 光と闇、それぞれの過去を背負うキャストたち。
               </p>
               <div class="w-12 h-[1px] bg-[#b86b77]/60 my-4"></div>
-              <p class="font-serif-jp text-xs sm:text-[13px] text-[#c7bfb0] leading-[1.95] max-w-sm bg-[#07060a]/55 backdrop-blur-[2px] p-3 border-l border-[#b86b77]/55">
+              <p class="font-serif-jp text-xs sm:text-[13px] text-[#c7bfb0] leading-[1.95] max-w-sm bg-[#07060a]/78 p-3 border-l border-[#b86b77]/55">
                 魔法少女・悪・中立――三つの陣営が交差するノクターンサロン《Rivellia》。<br>このまま下へスクロールし、在籍キャスト名鑑と営業記録の世界へお進みください。
               </p>
             </div>
@@ -1183,7 +1012,7 @@
       <div id="sec-home-main-stage" class="relative overflow-hidden pt-12 pb-20 sm:pt-16 sm:pb-28">
       <!-- Hero Section Dedicated Stage Curtain Light Streaks (rene-bohmer) & Chandelier Aura -->
       <div class="absolute inset-0 pointer-events-none overflow-hidden" aria-hidden="true">
-        <img id="heroStageStreaksImg" src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" alt=""
+        <img decoding="async" id="heroStageStreaksImg" src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" alt=""
              class="w-full h-full object-cover object-top opacity-[0.44] mix-blend-screen animate-curtain-pulse"
              style="mask-image: radial-gradient(ellipse 85% 78% at 50% 15%, black 35%, transparent 92%); -webkit-mask-image: radial-gradient(ellipse 85% 78% at 50% 15%, black 35%, transparent 92%);">
         <div class="absolute inset-0 bg-gradient-to-b from-[#070609]/20 via-transparent to-[#070609]/95"></div>
@@ -1240,7 +1069,7 @@
 
                 <!-- Official Logo Mounted in a Double-Brass Salon Medallion Frame -->
                 <div class="relative z-10 p-2 bg-gradient-to-b from-[#d6c6a5]/30 via-[#0b0a0f] to-[#b8a378]/30 border border-[#b8a378]/55 shadow-[0_25px_60px_rgba(0,0,0,0.95)] animate-logo-float">
-                  <img id="heroLogoImg" src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" alt="魔法少女と悪のノクターンサロン Rivellia（リベリア）公式ロゴ" class="w-64 sm:w-80 md:w-96 max-w-full h-auto block border border-[#b8a378]/35">
+                  <img decoding="async" id="heroLogoImg" src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" alt="魔法少女と悪のノクターンサロン Rivellia（リベリア）公式ロゴ" class="w-64 sm:w-80 md:w-96 max-w-full h-auto block border border-[#b8a378]/35">
                 </div>
               </div>
 
@@ -1343,7 +1172,7 @@
                 <div class="luxury-poster-frame h-full flex flex-col justify-between cursor-pointer group"
                      data-poster-key="all" data-poster-title="魔法少女と悪のノクターンサロン Rivellia — 全員集合キービジュアルポスター">
                   <div class="relative overflow-hidden border border-[#b8a378]/35 bg-[#060508]">
-                    <img id="homePosterAllImg" src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" alt="全員集合キービジュアルポスター" class="w-full aspect-square object-cover group-hover:scale-[1.02] transition duration-700">
+                    <img decoding="async" loading="lazy" id="homePosterAllImg" src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" alt="全員集合キービジュアルポスター" class="w-full aspect-square object-cover group-hover:scale-[1.02] transition duration-700">
                     <div class="absolute inset-x-0 bottom-0 bg-gradient-to-t from-black/90 via-black/40 to-transparent p-4 sm:p-5 flex items-end justify-between">
                       <div>
                         <span class="font-display text-[10px] tracking-[0.25em] px-2.5 py-0.5 bg-[#b8a378] text-[#09080c] font-normal uppercase">GRAND EXHIBITION</span>
@@ -1367,7 +1196,7 @@
                   <div class="luxury-poster-frame flex flex-col justify-between" style="border-color: rgba(226, 168, 184, 0.45);">
                     <div class="relative group overflow-hidden border border-[#e2a8b8]/35 bg-[#060508] cursor-pointer"
                          data-poster-key="faction_a" data-poster-title="Rivellia 公式ポスター — 魔法少女">
-                      <img id="homePosterAImg" src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" alt="魔法少女ポスター" class="w-full aspect-[3/5] object-cover group-hover:scale-[1.03] transition duration-700">
+                      <img decoding="async" loading="lazy" id="homePosterAImg" src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" alt="魔法少女ポスター" class="w-full aspect-[3/5] object-cover group-hover:scale-[1.03] transition duration-700">
                       <div class="absolute top-2 right-2 px-2 py-0.5 bg-black/80 border border-[#e2a8b8]/45 text-[10px] text-[#e2a8b8]">◇</div>
                     </div>
                     <div class="pt-3 text-center">
@@ -1383,7 +1212,7 @@
                   <div class="luxury-poster-frame flex flex-col justify-between" style="border-color: rgba(184, 107, 119, 0.45);">
                     <div class="relative group overflow-hidden border border-[#b86b77]/35 bg-[#060508] cursor-pointer"
                          data-poster-key="faction_b" data-poster-title="Rivellia 公式ポスター — 悪">
-                      <img id="homePosterBImg" src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" alt="悪ポスター" class="w-full aspect-[3/5] object-cover group-hover:scale-[1.03] transition duration-700">
+                      <img decoding="async" loading="lazy" id="homePosterBImg" src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" alt="悪ポスター" class="w-full aspect-[3/5] object-cover group-hover:scale-[1.03] transition duration-700">
                       <div class="absolute top-2 right-2 px-2 py-0.5 bg-black/80 border border-[#b86b77]/45 text-[10px] text-[#b86b77]">◇</div>
                     </div>
                     <div class="pt-3 text-center">
@@ -1399,7 +1228,7 @@
                   <div class="luxury-poster-frame flex flex-col justify-between" style="border-color: rgba(141, 164, 184, 0.45);">
                     <div class="relative group overflow-hidden border border-[#8da4b8]/35 bg-[#060508] cursor-pointer"
                          data-poster-key="faction_c" data-poster-title="Rivellia 公式ポスター — 中立">
-                      <img id="homePosterCImg" src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" alt="中立ポスター" class="w-full aspect-[3/5] object-cover group-hover:scale-[1.03] transition duration-700">
+                      <img decoding="async" loading="lazy" id="homePosterCImg" src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" alt="中立ポスター" class="w-full aspect-[3/5] object-cover group-hover:scale-[1.03] transition duration-700">
                       <div class="absolute top-2 right-2 px-2 py-0.5 bg-black/80 border border-[#8da4b8]/45 text-[10px] text-[#8da4b8]">◇</div>
                     </div>
                     <div class="pt-3 text-center">
@@ -1433,7 +1262,7 @@
     <section id="sec-about" class="page-section py-20 sm:py-28 border-b border-[#b8a378]/30 relative overflow-hidden">
       <!-- Section Ambient Texture Overlay (Marble + Diagonal Light Leak) -->
       <div class="absolute inset-0 pointer-events-none overflow-hidden" aria-hidden="true">
-        <img id="aboutBgTexImg" src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" alt=""
+        <img decoding="async" loading="lazy" id="aboutBgTexImg" src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" alt=""
              class="w-full h-full object-cover opacity-[0.24] mix-blend-screen animate-flare-a">
         <div class="absolute inset-0 bg-gradient-to-b from-[#070609]/88 via-transparent to-[#070609]/92"></div>
       </div>
@@ -1566,7 +1395,7 @@
     <section id="sec-cast" class="page-section relative overflow-hidden py-16 sm:py-24 border-b border-[#b8a378]/25 bg-[#0c0b10]/65">
       <!-- Cast Directory Stardust & Marble Backdrop -->
       <div class="absolute inset-0 pointer-events-none overflow-hidden" aria-hidden="true">
-        <img id="castBgTexImg" src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" alt=""
+        <img decoding="async" loading="lazy" id="castBgTexImg" src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" alt=""
              class="w-full h-full object-cover object-top opacity-[0.22] mix-blend-screen">
         <div class="absolute inset-0 bg-gradient-to-b from-[#08070a]/80 via-transparent to-[#08070a]/85"></div>
       </div>
@@ -1769,7 +1598,7 @@
     <section id="sec-archive" class="page-section relative overflow-hidden py-16 sm:py-24 border-b border-[#b8a378]/20">
       <!-- Archive Section Bokeh Light Leak Backdrop -->
       <div class="absolute inset-0 pointer-events-none overflow-hidden" aria-hidden="true">
-        <img id="archiveBgTexImg" src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" alt=""
+        <img decoding="async" loading="lazy" id="archiveBgTexImg" src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" alt=""
              class="w-full h-full object-cover opacity-[0.20] mix-blend-screen animate-flare-b">
         <div class="absolute inset-0 bg-gradient-to-b from-[#08070a]/85 via-transparent to-[#08070a]/85"></div>
       </div>
@@ -1861,7 +1690,7 @@
     <section id="sec-x-feed" class="page-section relative overflow-hidden py-16 sm:py-24 bg-[#0a090d]/70">
       <!-- Timeline Section Curtain Streaks & Stardust Backdrop -->
       <div class="absolute inset-0 pointer-events-none overflow-hidden" aria-hidden="true">
-        <img id="timelineBgTexImg" src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" alt=""
+        <img decoding="async" loading="lazy" id="timelineBgTexImg" src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" alt=""
              class="w-full h-full object-cover object-top opacity-[0.20] mix-blend-screen">
         <div class="absolute inset-0 bg-gradient-to-b from-[#08070a]/85 via-transparent to-[#08070a]/90"></div>
       </div>
@@ -2147,7 +1976,7 @@
       <div class="p-6 sm:p-9 lg:p-11 space-y-7">
         <!-- Cast Detail Image (No black outer frame; supports horizontal wide photo) -->
         <div id="modalCastImageWrap" class="hidden">
-          <img id="modalCastImage" src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" alt="" class="w-full max-h-[520px] object-cover rounded-2xl border border-[#b8a378]/45 shadow-2xl mx-auto block">
+          <img decoding="async" loading="lazy" id="modalCastImage" src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" alt="" class="w-full max-h-[520px] object-cover rounded-2xl border border-[#b8a378]/45 shadow-2xl mx-auto block">
         </div>
 
         <div class="p-6 sm:p-8 rounded-2xl bg-[#0f0d14] border border-[#b8a378]/30 space-y-4">
@@ -2200,7 +2029,7 @@
         </button>
       </div>
       <div class="p-4 sm:p-6 bg-[#09080c] flex flex-col items-center justify-center">
-        <img id="lightboxImage" src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" alt="" class="max-h-[75vh] w-auto max-w-full rounded-2xl object-contain border border-[#b8a378]/30">
+        <img decoding="async" loading="lazy" id="lightboxImage" src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" alt="" class="max-h-[75vh] w-auto max-w-full rounded-2xl object-contain border border-[#b8a378]/30">
         <p id="lightboxCaption" class="text-xs text-[#b0a898] mt-3"></p>
       </div>
     </div>
@@ -2428,7 +2257,7 @@
                         <span class="text-emerald-300">✓ 実寸比率</span>
                       </div>
                       <div id="thumbCropDragArea" class="overflow-hidden rounded-2xl border border-[#b8a378]/45 bg-[#09080c] cursor-grab active:cursor-grabbing select-none relative">
-                        <img id="newCastImagePreview" src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" alt="プレビュー" draggable="false" class="w-full h-64 object-cover max-w-full pointer-events-none transition-none">
+                        <img decoding="async" loading="lazy" id="newCastImagePreview" src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" alt="プレビュー" draggable="false" class="w-full h-64 object-cover max-w-full pointer-events-none transition-none">
                       </div>
                     </div>
 
@@ -2507,7 +2336,7 @@
                 <div id="newCastDetailImagePreviewWrap" class="hidden pt-2">
                   <div class="space-y-1.5">
                     <span class="text-[11px] text-emerald-300 font-normal">✓ 自己紹介モーダル拡大時の横写真プレビュー（黒枠なし表示）</span>
-                    <img id="newCastDetailImagePreview" src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" alt="詳細横写真プレビュー" class="w-full max-h-64 object-cover rounded-2xl border border-[#b8a378]/45 shadow-lg">
+                    <img decoding="async" loading="lazy" id="newCastDetailImagePreview" src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" alt="詳細横写真プレビュー" class="w-full max-h-64 object-cover rounded-2xl border border-[#b8a378]/45 shadow-lg">
                   </div>
                 </div>
               </div>
@@ -3380,7 +3209,7 @@
       if (clearBtn) clearBtn.classList.remove("hidden");
       wrap.innerHTML = state.editingReportImages.map((src, idx) => `
         <div class="relative group rounded-xl overflow-hidden border border-[#b8a378]/40 bg-[#09080c]">
-          <img src="${escapeHtml(src)}" alt="営業記録画像 ${idx + 1}" class="w-full h-24 object-cover">
+          <img decoding="async" loading="lazy" src="${escapeHtml(src)}" alt="営業記録画像 ${idx + 1}" class="w-full h-24 object-cover">
           <button type="button" data-remove-report-img="${idx}" class="remove-report-img-btn absolute top-1.5 right-1.5 w-6 h-6 rounded-full bg-black/80 hover:bg-rose-600 text-white text-xs flex items-center justify-center border border-white/20 transition" title="この画像を削除">
             ✕
           </button>
@@ -3849,19 +3678,30 @@
         return img;
       });
 
-      const activeModeCfg = (window.__RIVELLIA_ATMOSPHERE_CFG) || {
-        key: "default",
-        palette: ["214, 198, 165", "184, 163, 120", "226, 168, 184", "184, 107, 119", "141, 164, 184"],
-        veilRgba: "rgba(184, 163, 120, 0.0)"
-      };
+      // Pre-rendered glow sprites per color to avoid per-frame createRadialGradient
+      const zPalette = ["214, 198, 165", "226, 168, 184", "184, 107, 119", "141, 164, 184"];
+      const zSpriteCache = {};
+      zPalette.forEach((rgb) => {
+        const sc = document.createElement("canvas");
+        sc.width = 64;
+        sc.height = 64;
+        const sctx = sc.getContext("2d");
+        const g = sctx.createRadialGradient(32, 32, 0, 32, 32, 32);
+        g.addColorStop(0, `rgba(${rgb}, 1)`);
+        g.addColorStop(0.45, `rgba(${rgb}, 0.35)`);
+        g.addColorStop(1, `rgba(${rgb}, 0)`);
+        sctx.fillStyle = g;
+        sctx.fillRect(0, 0, 64, 64);
+        zSpriteCache[rgb] = sc;
+      });
 
       // 3D Z-Space Nocturne Stardust & Lantern Embers for the 240-frame camera dolly
-      const zParticles = Array.from({ length: 85 }, (_, i) => ({
+      const zParticles = Array.from({ length: 75 }, (_, i) => ({
         x: (Math.random() - 0.5) * 2.2,
         y: (Math.random() - 0.5) * 1.5,
         z: Math.random() * 240,
-        size: Math.random() * 2.1 + 0.75,
-        rgb: activeModeCfg.palette[i % activeModeCfg.palette.length],
+        size: Math.random() * 2.0 + 0.7,
+        rgb: zPalette[i % 4],
         phase: Math.random() * Math.PI * 2
       }));
 
@@ -3975,21 +3815,13 @@
           if (sx < -20 || sx > w + 20 || sy < -20 || sy > h + 20) continue;
 
           const pAlpha = Math.sin(depth * Math.PI) * (0.48 + 0.32 * Math.sin(timeMs * 0.003 + p.phase));
-          const rad = Math.min(5.5, p.size * projScale * 0.42);
-          const grad = ctx.createRadialGradient(sx, sy, 0, sx, sy, rad * 3.0);
-          grad.addColorStop(0, `rgba(${p.rgb}, ${pAlpha.toFixed(3)})`);
-          grad.addColorStop(1, `rgba(${p.rgb}, 0)`);
-          ctx.fillStyle = grad;
-          ctx.beginPath();
-          ctx.arc(sx, sy, rad * 3.0, 0, Math.PI * 2);
-          ctx.fill();
-        }
-        if (activeModeCfg.key !== "default") {
-          const veilGrad = ctx.createRadialGradient(w * 0.5, h * 0.5, w * 0.1, w * 0.5, h * 0.5, w * 0.75);
-          veilGrad.addColorStop(0, "rgba(0, 0, 0, 0)");
-          veilGrad.addColorStop(1, activeModeCfg.veilRgba);
-          ctx.fillStyle = veilGrad;
-          ctx.fillRect(0, 0, w, h);
+          if (pAlpha <= 0.01) continue;
+          const rad3 = Math.min(5.5, p.size * projScale * 0.42) * 3.0;
+          const sprite = zSpriteCache[p.rgb];
+          if (sprite) {
+            ctx.globalAlpha = pAlpha;
+            ctx.drawImage(sprite, sx - rad3, sy - rad3, rad3 * 2, rad3 * 2);
+          }
         }
         ctx.restore();
 
@@ -4018,10 +3850,34 @@
           el.classList.toggle("is-active-chapter", op > 0.45);
         });
 
-        requestAnimationFrame(renderScrollyFrame);
+        if (isScrollyVisible && !document.hidden) {
+          scrollyRafId = requestAnimationFrame(renderScrollyFrame);
+        } else {
+          scrollyRafId = null;
+        }
       }
 
-      requestAnimationFrame(renderScrollyFrame);
+      let isScrollyVisible = true;
+      let scrollyRafId = null;
+      function startScrollyLoop() {
+        if (scrollyRafId === null && isScrollyVisible && !document.hidden) {
+          scrollyRafId = requestAnimationFrame(renderScrollyFrame);
+        }
+      }
+      if ("IntersectionObserver" in window) {
+        const scrollyIo = new IntersectionObserver((entries) => {
+          entries.forEach((entry) => {
+            isScrollyVisible = entry.isIntersecting;
+            if (isScrollyVisible) startScrollyLoop();
+          });
+        }, { threshold: 0 });
+        scrollyIo.observe(trackEl);
+      }
+      document.addEventListener("visibilitychange", () => {
+        if (!document.hidden) startScrollyLoop();
+      });
+
+      startScrollyLoop();
     }
 
     function initInteractive3DTiltCards() {
@@ -4044,76 +3900,6 @@
           card.style.transform = "";
         }
       }, { passive: true });
-    }
-
-    function applyRandomAtmosphereMode() {
-      if (window.__RIVELLIA_ATMOSPHERE_CFG) return window.__RIVELLIA_ATMOSPHERE_CFG;
-
-      const ATMOSPHERE_MODES = [
-        {
-          key: "default",
-          label: "デフォルト",
-          colorHex: "#b8a378",
-          palette: ["214, 198, 165", "184, 163, 120", "226, 168, 184", "184, 107, 119", "141, 164, 184"],
-          shapes: ["orb", "orb", "orb", "cross"],
-          driftX: 0.22,
-          speedY: 0.32,
-          vyDir: -1,
-          sway: 0.14,
-          veilRgba: "rgba(184, 163, 120, 0.0)"
-        },
-        {
-          key: "magical",
-          label: "魔法少女",
-          colorHex: "#e2a8b8",
-          palette: ["226, 168, 184", "244, 205, 216", "255, 224, 234", "214, 198, 165"],
-          shapes: ["petal", "cross", "orb", "petal", "cross"],
-          driftX: 0.34,
-          speedY: 0.38,
-          vyDir: -1,
-          sway: 0.28,
-          veilRgba: "rgba(226, 168, 184, 0.14)"
-        },
-        {
-          key: "evil",
-          label: "悪",
-          colorHex: "#b86b77",
-          palette: ["184, 107, 119", "219, 143, 155", "158, 56, 74", "214, 198, 165"],
-          shapes: ["diamond", "orb", "diamond", "cross"],
-          driftX: 0.28,
-          speedY: 0.44,
-          vyDir: -1,
-          sway: 0.18,
-          veilRgba: "rgba(158, 56, 74, 0.16)"
-        },
-        {
-          key: "neutral",
-          label: "中立",
-          colorHex: "#8da4b8",
-          palette: ["141, 164, 184", "184, 205, 224", "218, 230, 242", "214, 198, 165"],
-          shapes: ["orb", "cross", "orb", "diamond"],
-          driftX: 0.2,
-          speedY: 0.26,
-          vyDir: -1,
-          sway: 0.16,
-          veilRgba: "rgba(141, 164, 184, 0.14)"
-        }
-      ];
-
-      const chosen = ATMOSPHERE_MODES[Math.floor(Math.random() * ATMOSPHERE_MODES.length)];
-      window.__RIVELLIA_ATMOSPHERE_CFG = chosen;
-      document.body.setAttribute("data-atmosphere-mode", chosen.key);
-
-      const badge = document.getElementById("atmosphereModeBadge");
-      const dot = document.getElementById("atmosphereModeDot");
-      const labelEl = document.getElementById("atmosphereModeLabel");
-      if (labelEl) labelEl.textContent = "ATMOSPHERE : " + chosen.label;
-      if (dot) dot.style.backgroundColor = chosen.colorHex;
-      if (badge) {
-        badge.style.borderColor = chosen.colorHex + "66";
-        badge.style.color = chosen.key === "default" ? "#d6c6a5" : chosen.colorHex;
-      }
-      return chosen;
     }
 
     function initAmbientEffects() {
@@ -4158,90 +3944,45 @@
         height = canvas.height = window.innerHeight;
       }, { passive: true });
 
-      const modeCfg = applyRandomAtmosphereMode();
-      const palette = modeCfg.palette;
-      const particleCount = Math.min(76, Math.max(36, Math.floor(width / 22)));
-      const particles = Array.from({ length: particleCount }, (_, i) => {
-        const shapePool = modeCfg.shapes;
-        return {
-          x: Math.random() * width,
-          y: Math.random() * height,
-          r: Math.random() * 2.0 + 0.65,
-          vx: (Math.random() - 0.5) * modeCfg.driftX,
-          vy: modeCfg.vyDir * (Math.random() * modeCfg.speedY + 0.1),
-          alpha: Math.random() * 0.58 + 0.18,
-          phase: Math.random() * Math.PI * 2,
-          speedPhase: Math.random() * 0.022 + 0.008,
-          rot: Math.random() * Math.PI * 2,
-          rotSpeed: (Math.random() - 0.5) * 0.02,
-          rgb: palette[i % palette.length],
-          shape: shapePool[i % shapePool.length]
-        };
+      const palette = [
+        "214, 198, 165", // Champagne Brass
+        "184, 163, 120", // Antique Gold
+        "226, 168, 184", // Magical Girl Sakura Pink
+        "184, 107, 119", // Evil Wine Rose
+        "141, 164, 184"  // Neutral Mist Blue
+      ];
+
+      // Pre-rendered halo sprites per palette color
+      const haloSpriteCache = {};
+      palette.forEach((rgb) => {
+        const sc = document.createElement("canvas");
+        sc.width = 64;
+        sc.height = 64;
+        const sctx = sc.getContext("2d");
+        const g = sctx.createRadialGradient(32, 32, 0, 32, 32, 32);
+        g.addColorStop(0, `rgba(${rgb}, 1)`);
+        g.addColorStop(0.45, `rgba(${rgb}, 0.35)`);
+        g.addColorStop(1, `rgba(${rgb}, 0)`);
+        sctx.fillStyle = g;
+        sctx.fillRect(0, 0, 64, 64);
+        haloSpriteCache[rgb] = sc;
       });
 
-      const burstParticles = [];
-      window.addEventListener("pointerdown", (e) => {
-        if (!e || typeof e.clientX !== "number") return;
-        const count = 10;
-        for (let k = 0; k < count; k++) {
-          const angle = (Math.PI * 2 * k) / count + (Math.random() - 0.5) * 0.4;
-          const spd = Math.random() * 2.1 + 0.8;
-          burstParticles.push({
-            x: e.clientX,
-            y: e.clientY,
-            vx: Math.cos(angle) * spd,
-            vy: Math.sin(angle) * spd - 0.4,
-            r: Math.random() * 1.9 + 0.9,
-            life: 1,
-            decay: Math.random() * 0.02 + 0.022,
-            rgb: palette[k % palette.length],
-            shape: modeCfg.shapes[k % modeCfg.shapes.length]
-          });
-        }
-      }, { passive: true });
+      const particleCount = Math.min(58, Math.max(28, Math.floor(width / 28)));
+      const particles = Array.from({ length: particleCount }, (_, i) => ({
+        x: Math.random() * width,
+        y: Math.random() * height,
+        r: Math.random() * 1.85 + 0.55,
+        vx: (Math.random() - 0.5) * 0.22,
+        vy: -(Math.random() * 0.32 + 0.08),
+        alpha: Math.random() * 0.55 + 0.15,
+        phase: Math.random() * Math.PI * 2,
+        speedPhase: Math.random() * 0.02 + 0.008,
+        rgb: palette[i % palette.length],
+        isCross: i % 7 === 0
+      }));
 
-      function drawParticleShape(p, alphaVal) {
-        if (p.shape === "cross") {
-          const arm = p.r * 3.3;
-          ctx.strokeStyle = `rgba(250, 245, 238, ${(alphaVal * 0.9).toFixed(3)})`;
-          ctx.lineWidth = 0.85;
-          ctx.beginPath();
-          ctx.moveTo(p.x - arm, p.y);
-          ctx.lineTo(p.x + arm, p.y);
-          ctx.moveTo(p.x, p.y - arm);
-          ctx.lineTo(p.x, p.y + arm);
-          ctx.stroke();
-        } else if (p.shape === "petal") {
-          ctx.save();
-          ctx.translate(p.x, p.y);
-          ctx.rotate(p.rot || 0);
-          ctx.fillStyle = `rgba(${p.rgb}, ${(alphaVal * 0.88).toFixed(3)})`;
-          ctx.beginPath();
-          ctx.ellipse(0, 0, p.r * 2.1, p.r * 1.05, 0, 0, Math.PI * 2);
-          ctx.fill();
-          ctx.restore();
-        } else if (p.shape === "diamond") {
-          ctx.save();
-          ctx.translate(p.x, p.y);
-          ctx.rotate((p.rot || 0) * 0.5);
-          const s = p.r * 1.95;
-          ctx.fillStyle = `rgba(${p.rgb}, ${(alphaVal * 0.92).toFixed(3)})`;
-          ctx.beginPath();
-          ctx.moveTo(0, -s);
-          ctx.lineTo(s * 0.72, 0);
-          ctx.lineTo(0, s);
-          ctx.lineTo(-s * 0.72, 0);
-          ctx.closePath();
-          ctx.fill();
-          ctx.restore();
-        } else {
-          ctx.fillStyle = `rgba(248, 244, 238, ${(alphaVal * 0.92).toFixed(3)})`;
-          ctx.beginPath();
-          ctx.arc(p.x, p.y, p.r * 0.82, 0, Math.PI * 2);
-          ctx.fill();
-        }
-      }
-
+      let ambientRafId = null;
       function renderFrame() {
         ctx.clearRect(0, 0, width, height);
 
@@ -4255,61 +3996,65 @@
         for (let i = 0; i < particles.length; i++) {
           const p = particles[i];
           p.phase += p.speedPhase;
-          p.rot += p.rotSpeed;
-          p.x += p.vx + Math.sin(p.phase) * modeCfg.sway;
+          p.x += p.vx + Math.sin(p.phase) * 0.14;
           p.y += p.vy;
 
-          if (p.vy < 0 && p.y < -14) {
-            p.y = height + 14;
-            p.x = Math.random() * width;
-          } else if (p.vy > 0 && p.y > height + 14) {
-            p.y = -14;
+          if (p.y < -12) {
+            p.y = height + 12;
             p.x = Math.random() * width;
           }
-          if (p.x < -14) p.x = width + 14;
-          if (p.x > width + 14) p.x = -14;
+          if (p.x < -12) p.x = width + 12;
+          if (p.x > width + 12) p.x = -12;
 
           const twinkle = p.alpha * (0.62 + 0.38 * Math.sin(p.phase * 1.6));
 
-          // Soft halo
-          const grad = ctx.createRadialGradient(p.x, p.y, 0, p.x, p.y, p.r * 4.4);
-          grad.addColorStop(0, `rgba(${p.rgb}, ${twinkle.toFixed(3)})`);
-          grad.addColorStop(0.45, `rgba(${p.rgb}, ${(twinkle * 0.35).toFixed(3)})`);
-          grad.addColorStop(1, `rgba(${p.rgb}, 0)`);
-          ctx.fillStyle = grad;
-          ctx.beginPath();
-          ctx.arc(p.x, p.y, p.r * 4.4, 0, Math.PI * 2);
-          ctx.fill();
-
-          drawParticleShape(p, twinkle);
-        }
-
-        // Interactive click/tap bursts
-        for (let b = burstParticles.length - 1; b >= 0; b--) {
-          const bp = burstParticles[b];
-          bp.x += bp.vx;
-          bp.y += bp.vy;
-          bp.vx *= 0.96;
-          bp.vy *= 0.96;
-          bp.life -= bp.decay;
-          if (bp.life <= 0) {
-            burstParticles.splice(b, 1);
-            continue;
+          // Soft halo via pre-rendered sprite
+          const haloR = p.r * 4.2;
+          const sprite = haloSpriteCache[p.rgb];
+          if (sprite) {
+            ctx.globalAlpha = twinkle;
+            ctx.drawImage(sprite, p.x - haloR, p.y - haloR, haloR * 2, haloR * 2);
           }
-          const grad = ctx.createRadialGradient(bp.x, bp.y, 0, bp.x, bp.y, bp.r * 4.0);
-          grad.addColorStop(0, `rgba(${bp.rgb}, ${(bp.life * 0.75).toFixed(3)})`);
-          grad.addColorStop(1, `rgba(${bp.rgb}, 0)`);
-          ctx.fillStyle = grad;
-          ctx.beginPath();
-          ctx.arc(bp.x, bp.y, bp.r * 4.0, 0, Math.PI * 2);
-          ctx.fill();
-          drawParticleShape(bp, bp.life);
-        }
 
-        requestAnimationFrame(renderFrame);
+          // Bright core or 4-point star sparkle
+          if (p.isCross) {
+            const arm = p.r * 3.1;
+            ctx.globalAlpha = twinkle * 0.85;
+            ctx.strokeStyle = "rgb(245, 240, 230)";
+            ctx.lineWidth = 0.75;
+            ctx.beginPath();
+            ctx.moveTo(p.x - arm, p.y);
+            ctx.lineTo(p.x + arm, p.y);
+            ctx.moveTo(p.x, p.y - arm);
+            ctx.lineTo(p.x, p.y + arm);
+            ctx.stroke();
+          } else {
+            ctx.globalAlpha = twinkle * 0.9;
+            ctx.fillStyle = "rgb(245, 240, 230)";
+            ctx.beginPath();
+            ctx.arc(p.x, p.y, p.r * 0.75, 0, Math.PI * 2);
+            ctx.fill();
+          }
+        }
+        ctx.globalAlpha = 1;
+
+        if (!document.hidden) {
+          ambientRafId = requestAnimationFrame(renderFrame);
+        } else {
+          ambientRafId = null;
+        }
       }
 
-      requestAnimationFrame(renderFrame);
+      function startAmbientLoop() {
+        if (ambientRafId === null && !document.hidden) {
+          ambientRafId = requestAnimationFrame(renderFrame);
+        }
+      }
+      document.addEventListener("visibilitychange", () => {
+        if (!document.hidden) startAmbientLoop();
+      });
+
+      startAmbientLoop();
       initScrollyCinemaStage();
       initInteractive3DTiltCards();
     }
@@ -4334,7 +4079,7 @@
             <div class="flex flex-col sm:flex-row sm:items-center gap-5">
               <div class="relative group w-28 sm:w-32 shrink-0 overflow-hidden rounded-2xl border border-[#b8a378]/45 bg-[#08070a] cursor-pointer shadow-lg"
                    data-poster-key="all" data-poster-title="魔法少女と悪のノクターンサロン Rivellia — 全員集合キービジュアルポスター">
-                <img src="${allPosterSrc}" alt="全員集合ポスター" class="w-full aspect-square object-cover group-hover:scale-105 transition duration-300">
+                <img decoding="async" loading="lazy" src="${allPosterSrc}" alt="全員集合ポスター" class="w-full aspect-square object-cover group-hover:scale-105 transition duration-300">
                 <span class="absolute bottom-1 right-1 px-1.5 py-0.5 rounded bg-black/80 text-[10px] text-[#d6c6a5] border border-[#b8a378]/40">◇ 拡大</span>
               </div>
               <div>
@@ -4374,7 +4119,7 @@
                    style="border-color:${escapeHtml(f.badgeBorder)};"
                    data-poster-key="${escapeHtml(state.selectedFaction)}"
                    data-poster-title="Rivellia 公式ポスター — ${escapeHtml(f.name)}">
-                <img src="${fPosterSrc}" alt="${escapeHtml(f.name)} 公式ポスター" class="w-full aspect-[3/5] object-cover group-hover:scale-105 transition duration-300">
+                <img decoding="async" loading="lazy" src="${fPosterSrc}" alt="${escapeHtml(f.name)} 公式ポスター" class="w-full aspect-[3/5] object-cover group-hover:scale-105 transition duration-300">
                 <span class="absolute bottom-1.5 right-1.5 px-2 py-0.5 rounded bg-black/80 text-[10px] text-[#d6c6a5] border border-[#b8a378]/40">◇ 拡大</span>
               </div>
               <div class="space-y-1.5">
@@ -4427,7 +4172,7 @@
                data-poster-key="${escapeHtml(fKey)}"
                data-poster-title="Rivellia 公式ポスター — ${escapeHtml(f.name)}">
             <div class="relative overflow-hidden border border-[#b8a378]/25 bg-[#060508]">
-              <img src="${posterSrc}" alt="${escapeHtml(f.name)} 公式ポスター" class="w-full aspect-[3/5] object-cover group-hover:scale-[1.03] transition duration-700">
+              <img decoding="async" loading="lazy" src="${posterSrc}" alt="${escapeHtml(f.name)} 公式ポスター" class="w-full aspect-[3/5] object-cover group-hover:scale-[1.03] transition duration-700">
               <div class="absolute inset-x-0 bottom-0 bg-gradient-to-t from-black/90 via-black/35 to-transparent p-3.5 flex items-center justify-between">
                 <span class="text-[11px] font-serif-jp font-normal text-[#ede5d5] tracking-wider">${escapeHtml(f.name)} 公式肖像画</span>
                 <span class="px-2.5 py-0.5 bg-black/80 border border-[#b8a378]/45 text-[10px] text-[#d6c6a5] font-serif-jp">◇ 額装拡大</span>
@@ -4778,7 +4523,7 @@
               <div class="rack-card-shell" style="border-top: 2px solid ${escapeHtml(f.color)};">
                 <!-- Left / Spine Portrait Pane -->
                 <div class="rack-portrait-pane">
-                  <img src="${escapeHtml(portraitSrc)}"
+                  <img decoding="async" loading="lazy" src="${escapeHtml(portraitSrc)}"
                        alt="${escapeHtml(c.name)}"
                        style="object-position: ${posX}% ${posY}%; transform: scale(${scale}); transform-origin: ${posX}% ${posY}%;"
                        class="w-full h-full object-cover max-w-full transition duration-500 ${c.image ? "" : "opacity-55"}">
@@ -4794,7 +4539,7 @@
 
                   <!-- Vertical Tategaki Spine Name (Visible when un-hovered on the rack) -->
                   <div class="rack-collapsed-spine absolute inset-x-0 bottom-3 top-12 flex flex-col items-center justify-end pb-2 pointer-events-none">
-                    <div class="px-1.5 py-2 bg-[#07060a]/85 border border-[#b8a378]/30 backdrop-blur-[2px] max-h-[260px] overflow-hidden">
+                    <div class="px-1.5 py-2 bg-[#07060a]/92 border border-[#b8a378]/30 max-h-[260px] overflow-hidden">
                       <span class="font-serif-jp text-xs sm:text-sm font-normal text-[#ede5d5] tracking-[0.2em]" style="writing-mode: vertical-rl; text-orientation: upright;">
                         ${escapeHtml(c.name.slice(0, 12))}
                       </span>
@@ -4803,7 +4548,7 @@
 
                   <!-- Bottom Faction Ribbon inside Expanded Portrait -->
                   <div class="absolute bottom-2.5 left-2.5 right-2.5 flex items-center justify-between pointer-events-none">
-                    <span class="px-2 py-0.5 text-[10px] font-serif-jp font-normal border backdrop-blur-sm"
+                    <span class="px-2 py-0.5 text-[10px] font-serif-jp font-normal border"
                           style="color:${escapeHtml(f.color)}; background:rgba(8,7,11,0.85); border-color:${escapeHtml(f.badgeBorder)};">
                       ${escapeHtml(f.name)}
                     </span>
@@ -5101,7 +4846,7 @@
           const imgBlockHtml = c.image
             ? `<div class="mb-4 p-1.5 bg-[#08070b] border border-[#b8a378]/35 shadow-inner">
                  <div class="overflow-hidden relative bg-[#060508]">
-                   <img src="${escapeHtml(c.image)}" alt="${escapeHtml(c.name)}" style="object-position: ${posX}% ${posY}%; transform: scale(${scale}); transform-origin: ${posX}% ${posY}%;" class="w-full h-64 object-cover max-w-full transition duration-500">
+                   <img decoding="async" loading="lazy" src="${escapeHtml(c.image)}" alt="${escapeHtml(c.name)}" style="object-position: ${posX}% ${posY}%; transform: scale(${scale}); transform-origin: ${posX}% ${posY}%;" class="w-full h-64 object-cover max-w-full transition duration-500">
                    <div class="pointer-events-none absolute inset-0 shadow-[inset_0_0_24px_rgba(0,0,0,0.65)]"></div>
                  </div>
                </div>`
@@ -5164,7 +4909,7 @@
           const xIconHtml = buildXIconLinkHtml(c.xUrl);
           const listHeroImg = c.detailImage || c.image || "";
           const listImgHtml = listHeroImg
-            ? `<div class="my-4"><img src="${escapeHtml(listHeroImg)}" alt="${escapeHtml(c.name)}" class="max-h-96 w-auto max-w-full rounded-2xl border border-[#b8a378]/40 shadow-lg"></div>`
+            ? `<div class="my-4"><img decoding="async" loading="lazy" src="${escapeHtml(listHeroImg)}" alt="${escapeHtml(c.name)}" class="max-h-96 w-auto max-w-full rounded-2xl border border-[#b8a378]/40 shadow-lg"></div>`
             : "";
           return `
             <article class="card-nocturne rounded-3xl p-6 sm:p-9 border border-[#b8a378]/35 space-y-6">
@@ -5753,7 +5498,7 @@
             ? `<div class="pt-2 flex flex-wrap items-center gap-2.5">
                  ${imagesList.map((imgSrc, i) => `
                    <div class="relative group rounded-xl overflow-hidden border border-[#b8a378]/35 bg-[#09080c] shrink-0">
-                     <img src="${escapeHtml(imgSrc)}" alt="${escapeHtml(r.title)} (${i + 1})"
+                     <img decoding="async" loading="lazy" src="${escapeHtml(imgSrc)}" alt="${escapeHtml(r.title)} (${i + 1})"
                           data-lightbox-src="${escapeHtml(imgSrc)}" data-lightbox-title="${escapeHtml(r.title)}"
                           class="report-photo-thumb h-20 w-28 sm:h-24 sm:w-36 object-cover cursor-pointer group-hover:scale-105 transition">
                      <span class="pointer-events-none absolute bottom-1 right-1 px-1.5 py-0.5 rounded bg-black/75 text-[10px] text-[#d6c6a5] border border-[#b8a378]/30">◇ 拡大</span>
@@ -5820,7 +5565,7 @@
         if (imagesList.length === 1) {
           imagesHtml = `
             <div class="pt-2">
-              <img src="${escapeHtml(imagesList[0])}" alt="${escapeHtml(r.title)}" data-lightbox-src="${escapeHtml(imagesList[0])}" data-lightbox-title="${escapeHtml(r.title)}"
+              <img decoding="async" loading="lazy" src="${escapeHtml(imagesList[0])}" alt="${escapeHtml(r.title)}" data-lightbox-src="${escapeHtml(imagesList[0])}" data-lightbox-title="${escapeHtml(r.title)}"
                    class="report-photo-thumb max-h-[420px] w-auto max-w-full rounded-2xl border border-[#b8a378]/35 object-contain mx-auto cursor-pointer hover:brightness-105 transition">
             </div>
           `;
@@ -5829,7 +5574,7 @@
             <div class="pt-2 grid grid-cols-1 sm:grid-cols-2 gap-4">
               ${imagesList.map((imgSrc, i) => `
                 <div class="rounded-2xl overflow-hidden border border-[#b8a378]/35 bg-[#09080c]">
-                  <img src="${escapeHtml(imgSrc)}" alt="${escapeHtml(r.title)} (${i + 1})" data-lightbox-src="${escapeHtml(imgSrc)}" data-lightbox-title="${escapeHtml(r.title)}"
+                  <img decoding="async" loading="lazy" src="${escapeHtml(imgSrc)}" alt="${escapeHtml(r.title)} (${i + 1})" data-lightbox-src="${escapeHtml(imgSrc)}" data-lightbox-title="${escapeHtml(r.title)}"
                        class="report-photo-thumb w-full h-56 object-cover cursor-pointer hover:scale-[1.01] transition">
                 </div>
               `).join("")}
@@ -5974,7 +5719,7 @@
       if (clearBtn) clearBtn.classList.remove("hidden");
       wrap.innerHTML = state.tlDraftImages.map((src, idx) => `
         <div class="relative rounded-xl overflow-hidden border border-[#b8a378]/40 bg-[#09080c]">
-          <img src="${escapeHtml(src)}" alt="添付画像 ${idx + 1}" class="w-full h-24 object-cover">
+          <img decoding="async" loading="lazy" src="${escapeHtml(src)}" alt="添付画像 ${idx + 1}" class="w-full h-24 object-cover">
           <button type="button" data-rm-tl-img="${idx}" class="rm-tl-img-btn absolute top-1 right-1 w-6 h-6 rounded-full bg-black/80 hover:bg-rose-600 text-white text-xs flex items-center justify-center">✕</button>
         </div>
       `).join("");
@@ -6273,7 +6018,7 @@
             ? `<div class="pt-2 flex flex-wrap items-center gap-2.5">
                  ${imagesList.map((src, i) => `
                    <div class="relative group rounded-xl overflow-hidden border border-[#b8a378]/35 bg-[#09080c] shrink-0">
-                     <img src="${escapeHtml(src)}" alt="${escapeHtml(displayAuthorName)} (${i + 1})"
+                     <img decoding="async" loading="lazy" src="${escapeHtml(src)}" alt="${escapeHtml(displayAuthorName)} (${i + 1})"
                           data-lightbox-src="${escapeHtml(src)}" data-lightbox-title="${escapeHtml(item.title || displayAuthorName)}"
                           class="tl-photo-thumb h-20 w-28 sm:h-24 sm:w-36 object-cover cursor-pointer group-hover:scale-105 transition">
                      <span class="pointer-events-none absolute bottom-1 right-1 px-1.5 py-0.5 rounded bg-black/75 text-[10px] text-[#d6c6a5] border border-[#b8a378]/30">◇ 拡大</span>
@@ -6310,7 +6055,7 @@
           return `
             <article id="${articleId}" class="py-4 px-3 sm:px-4 hover:bg-[#17151f]/70 transition rounded-2xl ${isHighlighted ? "report-highlight-ring" : ""}">
               <div class="flex items-start gap-3 sm:gap-4">
-                <img src="${escapeHtml(avatarSrc)}" alt="${escapeHtml(displayAuthorName)}" ${authorClickAttr}
+                <img decoding="async" loading="lazy" src="${escapeHtml(avatarSrc)}" alt="${escapeHtml(displayAuthorName)}" ${authorClickAttr}
                      class="tl-author-trigger w-10 h-10 sm:w-11 sm:h-11 rounded-full object-cover border border-[#b8a378]/45 bg-[#09080c] shrink-0 mt-0.5 ${matchedCast ? "cursor-pointer" : ""}">
                 <div class="flex-1 min-w-0 space-y-1.5">
                   <div class="flex items-center justify-between gap-2">
@@ -6343,7 +6088,7 @@
         if (imagesList.length === 1) {
           cardImagesHtml = `
             <div class="pt-2">
-              <img src="${escapeHtml(imagesList[0])}" alt="${escapeHtml(displayAuthorName)}" data-lightbox-src="${escapeHtml(imagesList[0])}" data-lightbox-title="${escapeHtml(item.title || displayAuthorName)}"
+              <img decoding="async" loading="lazy" src="${escapeHtml(imagesList[0])}" alt="${escapeHtml(displayAuthorName)}" data-lightbox-src="${escapeHtml(imagesList[0])}" data-lightbox-title="${escapeHtml(item.title || displayAuthorName)}"
                    class="tl-photo-thumb max-h-[360px] w-auto max-w-full rounded-2xl border border-[#b8a378]/30 object-contain cursor-pointer hover:brightness-105 transition">
             </div>
           `;
@@ -6352,7 +6097,7 @@
             <div class="pt-2 grid grid-cols-1 sm:grid-cols-2 gap-3">
               ${imagesList.map((src, i) => `
                 <div class="rounded-2xl overflow-hidden border border-[#b8a378]/30 bg-[#09080c]">
-                  <img src="${escapeHtml(src)}" alt="${escapeHtml(displayAuthorName)} (${i + 1})" data-lightbox-src="${escapeHtml(src)}" data-lightbox-title="${escapeHtml(item.title || displayAuthorName)}"
+                  <img decoding="async" loading="lazy" src="${escapeHtml(src)}" alt="${escapeHtml(displayAuthorName)} (${i + 1})" data-lightbox-src="${escapeHtml(src)}" data-lightbox-title="${escapeHtml(item.title || displayAuthorName)}"
                        class="tl-photo-thumb w-full h-52 object-cover cursor-pointer hover:scale-[1.01] transition">
                 </div>
               `).join("")}
@@ -6389,7 +6134,7 @@
           <article id="${articleId}" class="card-nocturne rounded-3xl p-5 sm:p-6 border border-[#b8a378]/30 space-y-3.5 ${isHighlighted ? "report-highlight-ring" : ""}">
             <div class="flex items-start justify-between gap-3">
               <div class="flex items-center gap-3">
-                <img src="${escapeHtml(avatarSrc)}" alt="${escapeHtml(displayAuthorName)}" ${authorClickAttr}
+                <img decoding="async" loading="lazy" src="${escapeHtml(avatarSrc)}" alt="${escapeHtml(displayAuthorName)}" ${authorClickAttr}
                      class="tl-author-trigger w-11 h-11 rounded-full object-cover border border-[#b8a378]/45 bg-[#09080c] shrink-0 ${matchedCast ? "cursor-pointer" : ""}">
                 <div>
                   <div class="flex flex-wrap items-center gap-2">
@@ -6564,7 +6309,7 @@
         const isEditing = state.editingCastId === c.id;
         const f = state.config.factions[c.factionId] || state.config.factions.faction_c;
         const thumbHtml = c.image
-          ? `<img src="${escapeHtml(c.image)}" alt="" class="w-8 h-8 rounded-lg object-cover border border-[#b8a378]/40 shrink-0">`
+          ? `<img decoding="async" loading="lazy" src="${escapeHtml(c.image)}" alt="" class="w-8 h-8 rounded-lg object-cover border border-[#b8a378]/40 shrink-0">`
           : `<span class="w-8 h-8 rounded-lg bg-[#100e15] border border-[#b8a378]/20 flex items-center justify-center text-[10px] text-[#6e675b] shrink-0">無</span>`;
         return `
           <div class="flex items-center justify-between gap-2 px-3.5 py-2 rounded-xl border ${isEditing ? "bg-[#b8a378]/20 border-[#b8a378]" : "bg-[#181621] border-[#b8a378]/25"}">
@@ -8478,10 +8223,7 @@
       });
     }
 
-    window.addEventListener("DOMContentLoaded", () => {
-      applyRandomAtmosphereMode();
-      loadExternalSplitFilesAndInit();
-    });
+    window.addEventListener("DOMContentLoaded", loadExternalSplitFilesAndInit);
   </script>
 </body>
 </html>
