@@ -27,7 +27,11 @@
         <input id="rvGuestName" type="text" maxlength="20" placeholder="お客さまのお名前（任意）">
         <button class="rv-gbtn" id="rvBtnJoin" type="button">サロンに入る</button>
       </div>
-      <div class="rv-gnote">お名前は、この端末の中だけのものです。外へは送信されません。</div>
+      <div class="row">
+        <input id="rvQuestion" type="text" maxlength="100" placeholder="サイトやイベントへの質問をどうぞ">
+        <button class="rv-gbtn" id="rvBtnAsk" type="button">質問する</button>
+      </div>
+      <div class="rv-gnote">お名前と質問は、この端末の中だけのものです。外へは送信されません。</div>
     </div>
     <div class="rv-foot"><span>キャラ同士が勝手にお話ししています</span><span id="rvFootRight"></span></div>
   </div>
@@ -97,11 +101,19 @@ function pickLine(cast, scene, seed){
   if(!arr.length) return null;
   return arr[Math.floor(rng(seed)()*arr.length) % arr.length];
 }
-function topicLine(cast, cat, seed){
+function topicLine(cast, cat, seed, used){
   // 本人が登録した一言だけを使う。空欄の話題では、そのキャラは無理にしゃべらない
   // （こちらで勝手にセリフを作らない、という決めごとのため）
-  if(cast.topics && cast.topics[cat]) return cast.topics[cat];
-  return null;
+  // 配列で複数登録されている場合は、同じ回の中で同じ文を繰り返さない
+  const v = cast.topics && cast.topics[cat];
+  if(!v) return null;
+  if(!Array.isArray(v)) return v;
+  const order = shuffled(v.map((_,i)=>i), seed);
+  for(const i of order){
+    const t = v[i];
+    if(!used || !used.has(t)){ if(used) used.add(t); return t; }
+  }
+  return v[0];
 }
 function todOf(gs){ const h=(((gs%6)+6)%6)*4; return (h===20||h===0)?"night":(h===12||h===16)?"day":"morning"; }
 function buildSkit(gs){
@@ -110,6 +122,7 @@ function buildSkit(gs){
   const A = members[0], B = members[1] || members[0], C = members[2], D = members[3];
   const seed = 7000+gs;
   const beats = [];
+  const used = new Set();
   const push = (who, text)=>{ if(who && text) beats.push({who:who, text:text}); };
   if(topic.cat==="free"){
     // フリートーク：お題なし。登録済みの「話題への一言」の中から小さな話題を2つ拾い、途中で話題が移る形にする
@@ -121,22 +134,24 @@ function buildSkit(gs){
     const owner2 = members.find(m=>m.topics && m.topics[mini2] && m!==owner1) || members.find(m=>m.topics && m.topics[mini2]) || B;
     push(A, pickLine(A,"greeting_"+todOf(gs),seed+1));
     push(B, pickLine(B,"question",seed+2) || pickLine(B,"aizuchi",seed+2));
-    push(owner1, topicLine(owner1, mini1, seed+3));
+    push(owner1, topicLine(owner1, mini1, seed+3, used));
     if(C) push(C, pickLine(C,"surprise",seed+4) || pickLine(C,"aizuchi",seed+4));
-    push(owner2, topicLine(owner2, mini2, seed+5));
+    push(owner2, topicLine(owner2, mini2, seed+5, used));
     push(A, pickLine(A,"joy",seed+6) || pickLine(A,"thanks",seed+6));
     if(C) push(C, pickLine(C,"tsukkomi",seed+7) || pickLine(C,"comfort",seed+7));
     push(B, todOf(gs)==="night" ? pickLine(B,"farewell",seed+8) : pickLine(B,"aizuchi",seed+8));
     return { topic:topic, members:members, beats:beats };
   }
   push(A, pickLine(A,"greeting_"+todOf(gs),seed+1));
-  push(B, topicLine(B, topic.cat, seed+2));
-  if(C) push(C, pickLine(C,"aizuchi",seed+3) || topicLine(C, topic.cat, seed+3));
-  if(C) push(C, topicLine(C, topic.cat, seed+4));
+  push(B, topicLine(B, topic.cat, seed+2, used));
+  if(C) push(C, pickLine(C,"aizuchi",seed+3) || topicLine(C, topic.cat, seed+3, used));
+  if(C) push(C, topicLine(C, topic.cat, seed+4, used));
   push(A, pickLine(A,"surprise",seed+5) || pickLine(A,"aizuchi",seed+5));
   push(B, pickLine(B,"question",seed+6));
-  push(A, topicLine(A, topic.cat, seed+7));
-  if(D) push(D, pickLine(D,"joy",seed+8) || topicLine(D, topic.cat, seed+8));
+  push(A, topicLine(A, topic.cat, seed+7, used));
+  push(B, topicLine(B, topic.cat, seed+11, used));
+  if(C) push(C, topicLine(C, topic.cat, seed+12, used) || pickLine(C,"question",seed+12));
+  if(D) push(D, pickLine(D,"joy",seed+8) || topicLine(D, topic.cat, seed+8, used));
   if(C) push(C, pickLine(C,"joy",seed+9) || pickLine(C,"thanks",seed+9));
   push(B, todOf(gs)==="night" ? pickLine(B,"farewell",seed+10) : pickLine(B,"aizuchi",seed+10));
   return { topic:topic, members:members, beats:beats };
@@ -317,6 +332,21 @@ $("rvBtnJoin").addEventListener("click", ()=>{
   appendSystemNote(guestDisplayName()+"さんがサロンに来ました");
   castReply("guest_call", Date.now() % 100000);
 });
+function askQuestion(){
+  const inp = $("rvQuestion"); const q = inp.value.trim(); if(!q) return; inp.value = "";
+  appendGuestBeat(q);
+  let best = null, bestLen = 0;
+  FAQ.forEach(e=>{ e.keys.forEach(k=>{ if(q.indexOf(k)!==-1 && k.length>bestLen){ best = e; bestLen = k.length; } }); });
+  const answer = best ? best.answer : FAQ_FALLBACK;
+  const who = (best && best.by && byId[best.by]) || CAST[0];
+  const body = $("rvBody");
+  const ty = document.createElement("div"); ty.className = "rv-typing";
+  ty.innerHTML = who.name + ' が入力中 <span class="rv-dots"><i></i><i></i><i></i></span>';
+  body.appendChild(ty); body.scrollTop = body.scrollHeight;
+  setTimeout(()=>{ ty.remove(); appendBeat(body, {who:who, text:answer}); body.scrollTop = body.scrollHeight; }, 1100);
+}
+$("rvBtnAsk").addEventListener("click", askQuestion);
+$("rvQuestion").addEventListener("keydown", e=>{ if(e.key==="Enter") askQuestion(); });
 $("rvTeaser").addEventListener("click", ()=>{ if(!openState) $("rvFab").click(); });
 
 function scheduleTeaser(){
