@@ -19,7 +19,6 @@
       <div class="rv-topic">話題：<b id="rvTopic"></b></div>
       <div class="rv-meta" id="rvGuestCredit" style="display:none;color:var(--gold2)"></div>
       <div class="rv-meta"><span id="rvSlotLabel"></span><span id="rvCountdown"></span></div>
-      <div class="rv-members" id="rvMembers"></div>
     </div>
     <div id="rvArchive"></div>
     <div id="rvBody"></div>
@@ -28,13 +27,7 @@
         <input id="rvGuestName" type="text" maxlength="20" placeholder="お客さまのお名前（任意）">
         <button class="rv-gbtn" id="rvBtnJoin" type="button">サロンに入る</button>
       </div>
-      <div class="row">
-        <button class="rv-gbtn" type="button" data-react="guest_clap" data-say="（拍手を送りました）">拍手する</button>
-        <button class="rv-gbtn" type="button" data-react="guest_praise" data-say="すてきですね！">すてき</button>
-        <button class="rv-gbtn" type="button" data-react="guest_gift" data-say="ケーキをどうぞ！">ケーキをどうぞ</button>
-        <button class="rv-gbtn" type="button" data-react="guest_call" data-say="あのう、少しお話してもいいですか？">声をかける</button>
-      </div>
-      <div class="rv-gnote">お名前とリアクションは、この端末の中だけのものです。外へは送信されません。</div>
+      <div class="rv-gnote">お名前は、この端末の中だけのものです。外へは送信されません。</div>
     </div>
     <div class="rv-foot"><span>キャラ同士が勝手にお話ししています</span><span id="rvFootRight"></span></div>
   </div>
@@ -161,7 +154,6 @@ function renderHead(gs, skit){
   if(skit.topic.guest){ gc.style.display=""; gc.textContent = "お客さまからのお題（"+skit.topic.guest+"さんより）"; }
   else { gc.style.display="none"; gc.textContent=""; }
   $("rvSlotLabel").textContent = slotDateLabel(gs);
-  $("rvMembers").innerHTML = skit.members.map(c=>'<span class="rv-member"><span class="rv-av" style="background:'+c.color+'">'+avInner(c)+'</span>'+c.name+'（'+c.faction+'）</span>').join("");
   const isPast = viewingSlot!==null && viewingSlot!==currentSlot;
   $("rvMode").style.display = isPast ? "" : "none";
   $("rvBtnNow").style.display = isPast ? "" : "none";
@@ -324,12 +316,6 @@ $("rvBtnJoin").addEventListener("click", ()=>{
   guestName = $("rvGuestName").value.trim();
   appendSystemNote(guestDisplayName()+"さんがサロンに来ました");
   castReply("guest_call", Date.now() % 100000);
-});
-document.querySelectorAll("#rvGuestBar [data-react]").forEach(btn=>{
-  btn.addEventListener("click", ()=>{
-    appendGuestBeat(btn.getAttribute("data-say"));
-    castReply(btn.getAttribute("data-react"), Date.now() % 100000);
-  });
 });
 $("rvTeaser").addEventListener("click", ()=>{ if(!openState) $("rvFab").click(); });
 
