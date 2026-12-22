@@ -1,86 +1,57 @@
-
 "use strict";
-/* Rivellia サロン通信（自動スキットチャット）本体。データは salon-chat-data.js を先に読みます。 */
-/* チャット窓の部品をページの右下へ差し込む */
-(function(){
-  var host = document.createElement("div");
-  host.innerHTML = `<div id="rvChat">
-  <div id="rvTeaser"><div class="who" id="rvTeaserWho"></div><div id="rvTeaserText"></div></div>
-  <div id="rvWindow">
-    <div class="rv-head">
-      <div class="rv-head-top">
-        <div class="rv-title">RIVELLIA サロン通信<span class="rv-badge" id="rvMode" style="display:none">過去の話題</span></div>
-        <div class="rv-head-btns">
-          <button class="rv-hbtn" id="rvBtnArchive" type="button">過去の話題</button>
-          <button class="rv-hbtn" id="rvBtnNow" type="button" style="display:none">今の話題へ</button>
-          <button class="rv-hbtn" id="rvBtnClose" type="button">閉じる</button>
-        </div>
-      </div>
-      <div class="rv-topic">話題：<b id="rvTopic"></b></div>
-      <div class="rv-meta" id="rvGuestCredit" style="display:none;color:var(--gold2)"></div>
-      <div class="rv-meta"><span id="rvSlotLabel"></span><span id="rvCountdown"></span></div>
-    </div>
-    <div id="rvArchive"></div>
-    <div id="rvBody"></div>
-    <div class="rv-foot"><span>キャラ同士が勝手にお話ししています</span><span id="rvFootRight"></span></div>
-  </div>
-  <button id="rvFab" type="button" aria-label="サロン通信を開く"><span class="initial">ル</span><span class="label">SALON</span><span class="dot" id="rvDot"></span></button>
-</div>`;
-  document.body.appendChild(host.firstElementChild);
-})();
+/* Rivellia サロン通信（自動スキットチャット）本体。データは salon-chat-data.js を先に読みます。
+   置き場所：サイト内の「RIVELLIA WORLD TIMELINE」枠の上部に切り替えボタンを出し、
+   「サロン通信」を選ぶとタイムラインの代わりにチャットが表示されます。
+   話題は1日1つ。毎日18時（日本時間）に切り替わります。話題と参加者の山札は週単位で、
+   日曜24時（月曜0時）を境に新しい週の山札へ更新されます。 */
 
-/* ===== 決定的ランダム（日付と時間帯から、全員に同じ結果になります） ===== */
+/* ===== 決定的ランダム（日付から、全員に同じ結果になります） ===== */
 function hashSeed(n){ let x = (n>>>0) || 1; x ^= x<<13; x ^= x>>>17; x ^= x<<5; return x>>>0; }
 function rng(seed){ let a = hashSeed(seed); return function(){ a|=0; a=(a+0x6D2B79F5)|0; let t=Math.imul(a^(a>>>15),1|a); t=(t+Math.imul(t^(t>>>7),61|t))^t; return ((t^(t>>>14))>>>0)/4294967296; }; }
 function shuffled(arr, seed){ const r=rng(seed); const a=arr.slice(); for(let i=a.length-1;i>0;i--){ const j=Math.floor(r()*(i+1)); const t=a[i]; a[i]=a[j]; a[j]=t; } return a; }
 
-const SLOT_MS = 4*3600*1000;
-function jstNow(){ return new Date(Date.now() + 9*3600*1000); } // UTCとして読む
-function globalSlotOf(dateJst){ const day = Math.floor(dateJst.getTime()/86400000); return day*6 + Math.floor(dateJst.getUTCHours()/4); }
-function slotDateLabel(gs){
-  const day = Math.floor(gs/6), s = gs%6;
-  const d = new Date(day*86400000);
+/* ===== 日付（サロンの1日は18時始まり） ===== */
+function jstNow(){ return new Date(Date.now() + 9*3600*1000); } // UTCとして読むと日本時間になる
+function salonDayOf(dateJst){ return Math.floor((dateJst.getTime() - 18*3600*1000)/86400000); } // その時刻が属する「サロンの日」（始まりの日付の日数）
+function salonToday(){ return salonDayOf(jstNow()); }
+function dayDate(sd){ return new Date(sd*86400000); } // サロン開始日のカレンダー日付（UTC読み＝日本時間）
+function slotDateLabel(sd){
+  const d = dayDate(sd);
   const wd = ["日","月","火","水","木","金","土"][d.getUTCDay()];
-  return (d.getUTCMonth()+1)+"月"+d.getUTCDate()+"日（"+wd+"） "+(s*4)+"〜"+(s*4+4)+"時";
+  return (d.getUTCMonth()+1)+"月"+d.getUTCDate()+"日（"+wd+"） 18時〜翌18時";
 }
-/* 話題：18枠（TOPICS×一部繰り返しではなく、山札1周=TOPICS数）で1周。周ごとにタイトルが変わります */
-const CYCLE = TOPICS.length;
-function topicForSlot(gs){
-  const day = Math.floor(gs/6);
-  const guestSlot = day*6 + Math.floor(rng(31000+day)()*6);
-  if(gs===guestSlot && GUEST_TOPICS.length){
-    const gt = GUEST_TOPICS[((day%GUEST_TOPICS.length)+GUEST_TOPICS.length)%GUEST_TOPICS.length];
-    return { cat:gt.cat, count:3, title:gt.title, cycle:-1, guest:gt.from };
-  }
-  const cycle = Math.floor(gs/CYCLE), pos = ((gs%CYCLE)+CYCLE)%CYCLE;
-  const deck = shuffled(TOPICS.map((_,i)=>i), 1000+cycle);
-  const hour = (((gs%6)+6)%6)*4;
-  let tIdx = deck[pos];
-  for(let k=0;k<CYCLE;k++){ const cand = TOPICS[deck[(pos+k)%CYCLE]]; if(!cand.hours || cand.hours.indexOf(hour)!==-1){ tIdx = deck[(pos+k)%CYCLE]; break; } }
-  const t = TOPICS[tIdx];
-  const r = rng(5000+tIdx*131);
-  // 周が変わるたびに必ず別の題名へ進む（前の周と同じ題名を繰り返さない）
-  const title = t.titles[(Math.floor(r()*t.titles.length)+cycle)%t.titles.length];
-  return { cat:t.cat, count:t.count, title:title, cycle:cycle };
+function weekInfo(sd){
+  const wd = dayDate(sd).getUTCDay();       // 0=日曜
+  const monIdx = (wd+6)%7;                   // 月曜=0 … 日曜=6
+  return { monIdx:monIdx, weekStart: sd - monIdx };
 }
-/* 参加者：話題の山札と同じ周期でアンカーし、山札（シャッフルした全員）から順に必要人数ずつ使います */
-function participantsForSlot(gs){
-  const anchor = gs - (((gs%CYCLE)+CYCLE)%CYCLE);
-  let deck = [], deckNo = 0;
-  const nextDeck = ()=>{ deck = shuffled(CAST.map(c=>c.id), 9000+anchor+deckNo*77); deckNo++; };
-  nextDeck();
-  let result = [];
-  for(let s=anchor; s<=gs; s++){
-    const need = Math.min(topicForSlot(s).count, CAST.length); // 登録人数より多くは出さない（同じ人の重複防止）
-    result = [];
-    for(let k=0;k<need;k++){
-      if(deck.length===0) nextDeck();
-      let idx = deck.findIndex(id=>result.indexOf(id)===-1);
-      if(idx===-1){ nextDeck(); idx = deck.findIndex(id=>result.indexOf(id)===-1); }
-      result.push(deck.splice(idx,1)[0]); // 同じ回に同じ人が重ならないようにする
-    }
+function todNow(){
+  const h = jstNow().getUTCHours();
+  return (h>=20 || h<4) ? "night" : (h<12 ? "morning" : "day");
+}
+
+/* ===== 話題と参加者（週の山札から、その日分を引く） ===== */
+function topicForDay(sd){
+  const w = weekInfo(sd);
+  // お客さまからのお題は週に1日だけ登場します
+  const guestOffset = Math.floor(rng(77000 + w.weekStart)()*7);
+  if(w.monIdx===guestOffset && typeof GUEST_TOPICS!=="undefined" && GUEST_TOPICS.length){
+    const gt = GUEST_TOPICS[((Math.floor(w.weekStart/7)%GUEST_TOPICS.length)+GUEST_TOPICS.length)%GUEST_TOPICS.length];
+    return { cat:gt.cat, count:3, title:gt.title, guest:gt.from };
   }
-  return result.map(id=>byId[id]);
+  const deck = shuffled(TOPICS.map((_,i)=>i), 4000 + w.weekStart);
+  const t = TOPICS[deck[w.monIdx % deck.length]];
+  const title = t.titles[((sd % t.titles.length)+t.titles.length)%t.titles.length];
+  return { cat:t.cat, count:t.count, title:title };
+}
+function participantsForDay(sd, topic){
+  const w = weekInfo(sd);
+  const deck = shuffled(CAST.map(c=>c.id), 6000 + w.weekStart);
+  const need = Math.min(topic.count, CAST.length);
+  const start = deck.length ? (w.monIdx*2) % deck.length : 0;
+  const out = [];
+  for(let k=0;k<need;k++) out.push(deck[(start+k)%deck.length]);
+  return out.map(id=>byId[id]);
 }
 
 /* ===== スキットの組み立て（登録セリフをそのまま使います） ===== */
@@ -93,7 +64,7 @@ function pickLine(cast, scene, seed){
 function topicLine(cast, cat, seed, used){
   // 本人が登録した一言だけを使う。空欄の話題では、そのキャラは無理にしゃべらない
   // （こちらで勝手にセリフを作らない、という決めごとのため）
-  // 配列で複数登録されている場合は、同じ回の中で同じ文を繰り返さない
+  // 配列で複数登録されている場合は、同じ日の中で同じ文を繰り返さない
   const v = cast.topics && cast.topics[cat];
   if(!v) return null;
   if(!Array.isArray(v)) return v;
@@ -104,60 +75,74 @@ function topicLine(cast, cat, seed, used){
   }
   return v[0];
 }
-function todOf(gs){ const h=(((gs%6)+6)%6)*4; return (h===20||h===0)?"night":(h===12||h===16)?"day":"morning"; }
-function buildSkit(gs){
-  const topic = topicForSlot(gs);
-  const members = participantsForSlot(gs);
+function buildSkit(sd, tod){
+  const topic = topicForDay(sd);
+  const members = participantsForDay(sd, topic);
   const A = members[0], B = members[1] || members[0], C = members[2], D = members[3];
-  const seed = 7000+gs;
+  const seed = 7000 + sd*13;
   const beats = [];
   const used = new Set();
   const push = (who, text)=>{ if(who && text) beats.push({who:who, text:text}); };
   if(topic.cat==="free"){
-    // フリートーク：お題なし。登録済みの「話題への一言」の中から小さな話題を2つ拾い、途中で話題が移る形にする
+    // フリートーク：お題なし。登録済みの「話題への一言」から小さな話題を2つ拾い、途中で話題が移る形にする
     const cats = [];
     members.forEach(m=>{ Object.keys(m.topics||{}).forEach(cat=>{ if(cats.indexOf(cat)===-1) cats.push(cat); }); });
     const shuffledCats = shuffled(cats, seed+21);
     const mini1 = shuffledCats[0], mini2 = shuffledCats[1] || shuffledCats[0];
     const owner1 = members.find(m=>m.topics && m.topics[mini1]) || A;
     const owner2 = members.find(m=>m.topics && m.topics[mini2] && m!==owner1) || members.find(m=>m.topics && m.topics[mini2]) || B;
-    push(A, pickLine(A,"greeting_"+todOf(gs),seed+1));
+    push(A, pickLine(A,"greeting_"+tod,seed+1));
     push(B, pickLine(B,"question",seed+2) || pickLine(B,"aizuchi",seed+2));
     push(owner1, topicLine(owner1, mini1, seed+3, used));
     if(C) push(C, pickLine(C,"surprise",seed+4) || pickLine(C,"aizuchi",seed+4));
     push(owner2, topicLine(owner2, mini2, seed+5, used));
+    push(owner1, topicLine(owner1, mini1, seed+9, used));
     push(A, pickLine(A,"joy",seed+6) || pickLine(A,"thanks",seed+6));
     if(C) push(C, pickLine(C,"tsukkomi",seed+7) || pickLine(C,"comfort",seed+7));
-    push(B, todOf(gs)==="night" ? pickLine(B,"farewell",seed+8) : pickLine(B,"aizuchi",seed+8));
+    push(owner2, topicLine(owner2, mini2, seed+10, used));
+    push(B, pickLine(B,"question",seed+11));
+    push(owner1, topicLine(owner1, mini1, seed+12, used));
+    push(A, pickLine(A,"thanks",seed+13) || pickLine(A,"joy",seed+13));
+    push(B, tod==="night" ? pickLine(B,"farewell",seed+8) : pickLine(B,"aizuchi",seed+8));
     return { topic:topic, members:members, beats:beats };
   }
-  push(A, pickLine(A,"greeting_"+todOf(gs),seed+1));
+  // 通常の話題：挨拶→それぞれの切り口→問いと答え→もう一歩深く→締め、の長い会話にする
+  push(A, pickLine(A,"greeting_"+tod,seed+1));
   push(B, topicLine(B, topic.cat, seed+2, used));
   if(C) push(C, pickLine(C,"aizuchi",seed+3) || topicLine(C, topic.cat, seed+3, used));
   if(C) push(C, topicLine(C, topic.cat, seed+4, used));
   push(A, pickLine(A,"surprise",seed+5) || pickLine(A,"aizuchi",seed+5));
   push(B, pickLine(B,"question",seed+6));
   push(A, topicLine(A, topic.cat, seed+7, used));
+  if(D) push(D, topicLine(D, topic.cat, seed+8, used) || pickLine(D,"aizuchi",seed+8));
   push(B, topicLine(B, topic.cat, seed+11, used));
-  if(C) push(C, topicLine(C, topic.cat, seed+12, used) || pickLine(C,"question",seed+12));
-  if(D) push(D, pickLine(D,"joy",seed+8) || topicLine(D, topic.cat, seed+8, used));
-  if(C) push(C, pickLine(C,"joy",seed+9) || pickLine(C,"thanks",seed+9));
-  push(B, todOf(gs)==="night" ? pickLine(B,"farewell",seed+10) : pickLine(B,"aizuchi",seed+10));
+  if(C) push(C, pickLine(C,"question",seed+12));
+  push(B, topicLine(B, topic.cat, seed+13, used) || pickLine(B,"aizuchi",seed+13));
+  push(A, pickLine(A,"aizuchi",seed+14) || pickLine(A,"surprise",seed+14));
+  if(C) push(C, topicLine(C, topic.cat, seed+15, used));
+  push(A, pickLine(A,"question",seed+16));
+  if(C) push(C, topicLine(C, topic.cat, seed+17, used) || pickLine(C,"comfort",seed+17));
+  push(B, pickLine(B,"joy",seed+18) || pickLine(B,"thanks",seed+18));
+  push(A, topicLine(A, topic.cat, seed+19, used));
+  if(C) push(C, pickLine(C,"joy",seed+20) || pickLine(C,"thanks",seed+20));
+  if(D) push(D, pickLine(D,"joy",seed+21) || pickLine(D,"thanks",seed+21));
+  push(A, pickLine(A,"thanks",seed+22) || pickLine(A,"joy",seed+22));
+  push(B, tod==="night" ? pickLine(B,"farewell",seed+23) : pickLine(B,"aizuchi",seed+23));
   return { topic:topic, members:members, beats:beats };
 }
 
-/* ===== 再生とUI ===== */
+/* ===== 再生とUI（タイムライン枠へ組み込む） ===== */
 const $ = id=>document.getElementById(id);
-let openState=false, timer=null, currentSlot=null, viewingSlot=null, teaserTimer=null;
+let openState=false, timer=null, currentSlot=null, viewingSlot=null;
 
 function clearTimers(){ if(timer){ clearTimeout(timer); timer=null; } }
-function renderHead(gs, skit){
+function renderHead(sd, skit){
   window.__rvMembers = skit.members;
   $("rvTopic").textContent = skit.topic.title;
   const gc = $("rvGuestCredit");
   if(skit.topic.guest){ gc.style.display=""; gc.textContent = "お客さまからのお題（"+skit.topic.guest+"さんより）"; }
   else { gc.style.display="none"; gc.textContent=""; }
-  $("rvSlotLabel").textContent = slotDateLabel(gs);
+  $("rvSlotLabel").textContent = slotDateLabel(sd);
   const isPast = viewingSlot!==null && viewingSlot!==currentSlot;
   $("rvMode").style.display = isPast ? "" : "none";
   $("rvBtnNow").style.display = isPast ? "" : "none";
@@ -169,21 +154,23 @@ function appendBeat(seg, beat){
   m.querySelector(".rv-text").textContent = beat.text;
   seg.appendChild(m);
 }
-function playSkit(gs, opts){
+function playSkit(sd, opts){
   opts = opts || {};
   if(!opts.instant) clearTimers();
-  const skit = buildSkit(gs);
-  if(!opts.keepHead) renderHead(gs, skit);
+  const tod = (sd===currentSlot) ? todNow() : "night";
+  const skit = buildSkit(sd, tod);
+  if(!opts.keepHead) renderHead(sd, skit);
   const body = $("rvBody");
   if(!opts.append) body.innerHTML = "";
   const seg = document.createElement("div"); seg.className = "rv-segment";
   const div = document.createElement("div"); div.className = "rv-divider";
   const span = document.createElement("span");
-  span.textContent = "話題：" + skit.topic.title + "（" + slotDateLabel(gs) + "）";
+  span.textContent = "話題：" + skit.topic.title + "（" + slotDateLabel(sd) + "）";
   div.appendChild(span); seg.appendChild(div);
   body.appendChild(seg);
   if(opts.instant){
     skit.beats.forEach(beat=>appendBeat(seg, beat));
+    body.scrollTop = body.scrollHeight;
     return seg;
   }
   let i=0;
@@ -192,11 +179,11 @@ function playSkit(gs, opts){
     if(i>=skit.beats.length){
       $("rvFootRight").textContent = "ひと区切りしました";
       timer = setTimeout(()=>{
-        if(viewingSlot===null || viewingSlot===gs){
-          seg.remove(); // 今日の前の話題は残したまま、今の回だけ繰り返す
-          playSkit(gs, {append:true});
+        if(viewingSlot===null || viewingSlot===sd){
+          seg.remove();
+          playSkit(sd, {append:true});
         }
-      }, 7000);
+      }, 9000);
       return;
     }
     const beat = skit.beats[i]; i++;
@@ -209,95 +196,119 @@ function playSkit(gs, opts){
       appendBeat(seg, beat);
       body.scrollTop = body.scrollHeight;
       $("rvFootRight").textContent = "";
-      timer = setTimeout(step, 1900);
-    }, 1000 + Math.min(beat.text.length*22, 1100));
+      timer = setTimeout(step, 2100);
+    }, 1100 + Math.min(beat.text.length*26, 1400));
   };
   step();
   return seg;
 }
-/* 今日の分はチャット内に残す：開いたときに今日の前の話題を上に並べ、今の話題から流す */
 function playToday(){
-  const gs = currentSlot ?? globalSlotOf(jstNow());
-  const body = $("rvBody");
-  body.innerHTML = "";
-  const dayStart = Math.floor(gs/6)*6;
-  for(let s=dayStart; s<gs; s++) playSkit(s, {append:true, instant:true, keepHead:true});
-  const seg = playSkit(gs, {append:true});
-  body.scrollTop = Math.max(0, seg.offsetTop - 12);
+  const sd = currentSlot ?? salonToday();
+  $("rvBody").innerHTML = "";
+  playSkit(sd, {append:true});
 }
 function updateCountdown(){
   if(viewingSlot!==null){ $("rvCountdown").textContent=""; return; }
-  const now = Date.now();
-  const next = (Math.floor(now/SLOT_MS)+1)*SLOT_MS;
-  const diff = next-now;
+  const sd = currentSlot ?? salonToday();
+  const nextMs = (sd+1)*86400000 + 18*3600*1000 - 9*3600*1000; // 次の18時（実時刻）
+  const diff = Math.max(0, nextMs - Date.now());
   const h = Math.floor(diff/3600000), m = Math.floor((diff%3600000)/60000);
   $("rvCountdown").textContent = "次の話題まで "+h+"時間"+(m>0?(" "+m+"分"):"");
 }
 function refreshCurrent(){
-  const gs = globalSlotOf(jstNow());
-  if(gs!==currentSlot){
-    const newDay = Math.floor(gs/6) !== Math.floor((currentSlot ?? gs)/6);
-    currentSlot=gs;
-    if(openState && viewingSlot===null){
-      if(newDay) playToday();
-      else playSkit(gs, {append:true}); // 前の話題は消さず、区切りを入れて続ける
-    }
+  const sd = salonToday();
+  if(sd!==currentSlot){
+    currentSlot = sd;
+    if(openState && viewingSlot===null) playSkit(sd, {append:true});
   }
-  updateCountdown();
+  if(openState) updateCountdown();
 }
 function buildArchive(){
   const wrap = $("rvArchive"); wrap.innerHTML="";
-  const cur = globalSlotOf(jstNow());
-  for(let back=1; back<=42; back++){
-    const gs = cur-back;
-    const skit = buildSkit(gs);
+  const cur = salonToday();
+  for(let back=1; back<=7; back++){
+    const sd = cur-back;
+    const skit = buildSkit(sd, "night");
     const b = document.createElement("button");
     b.className="rv-arch-item"; b.type="button";
-    b.innerHTML = '<span class="t">'+slotDateLabel(gs)+'</span><br>話題：'+skit.topic.title+'<br><span class="m">参加：'+skit.members.map(c=>c.name).join("・")+'</span>';
+    b.innerHTML = '<span class="t">'+slotDateLabel(sd)+'</span><br>話題：'+skit.topic.title+'<br><span class="m">参加：'+skit.members.map(c=>c.name).join("・")+'</span>';
     b.addEventListener("click", ()=>{
-      viewingSlot = gs;
+      viewingSlot = sd;
       $("rvArchive").classList.remove("open");
-      playSkit(gs);
+      playSkit(sd);
     });
     wrap.appendChild(b);
   }
 }
-$("rvFab").addEventListener("click", ()=>{
-  openState = !openState;
-  $("rvWindow").classList.toggle("open", openState);
-  $("rvTeaser").style.display="none"; $("rvDot").style.display="none";
-  if(openState){ viewingSlot=null; playToday(); }
-  else clearTimers();
-});
-$("rvBtnClose").addEventListener("click", ()=>{ $("rvFab").click(); });
-$("rvBtnArchive").addEventListener("click", ()=>{
-  const a=$("rvArchive");
-  if(!a.classList.contains("open")) buildArchive();
-  a.classList.toggle("open");
-});
-$("rvBtnNow").addEventListener("click", ()=>{
-  viewingSlot=null;
-  playToday();
-});
-$("rvTeaser").addEventListener("click", ()=>{ if(!openState) $("rvFab").click(); });
 
-function scheduleTeaser(){
-  const show = ()=>{
-    if(openState) return;
-    const gs = globalSlotOf(jstNow());
-    const skit = buildSkit(gs);
-    const first = skit.beats[0];
-    if(first){
-      $("rvTeaserWho").textContent = first.who.name+"（"+first.who.faction+"）";
-      $("rvTeaserText").textContent = first.text;
-      $("rvTeaser").style.display="block";
-      $("rvDot").style.display="block";
-      setTimeout(()=>{ $("rvTeaser").style.display="none"; }, 9000);
-    }
-  };
-  teaserTimer = setTimeout(show, 3500);
+/* ===== タイムライン枠への組み込みと切り替え ===== */
+function initSalonChat(){
+  const viewport = document.getElementById("timelineScrollViewport");
+  if(!viewport || document.getElementById("rvToggle")) return;
+  const frame = viewport.parentElement;
+  if(!frame || !frame.parentElement) return;
+  const pager = frame.nextElementSibling;
+
+  const bar = document.createElement("div");
+  bar.id = "rvToggle";
+  bar.innerHTML = '<button type="button" id="rvTabTimeline" class="on">Xタイムライン</button><button type="button" id="rvTabSalon">サロン通信</button>';
+  frame.parentElement.insertBefore(bar, frame);
+
+  const wrap = document.createElement("div");
+  wrap.id = "rvEmbed";
+  wrap.style.display = "none";
+  wrap.innerHTML = `<div id="rvChat">
+  <div id="rvWindow" class="open">
+    <div class="rv-head">
+      <div class="rv-head-top">
+        <div class="rv-title">RIVELLIA サロン通信<span class="rv-badge" id="rvMode" style="display:none">過去の話題</span></div>
+        <div class="rv-head-btns">
+          <button class="rv-hbtn" id="rvBtnArchive" type="button">過去の話題</button>
+          <button class="rv-hbtn" id="rvBtnNow" type="button" style="display:none">今日の話題へ</button>
+        </div>
+      </div>
+      <div class="rv-topic">今日の話題：<b id="rvTopic"></b></div>
+      <div class="rv-meta" id="rvGuestCredit" style="display:none;color:var(--gold2)"></div>
+      <div class="rv-meta"><span id="rvSlotLabel"></span><span id="rvCountdown"></span></div>
+    </div>
+    <div id="rvArchive"></div>
+    <div id="rvBody"></div>
+    <div class="rv-foot"><span>キャラ同士が勝手にお話ししています</span><span id="rvFootRight"></span></div>
+  </div>
+</div>`;
+  frame.parentElement.insertBefore(wrap, frame);
+
+  const tabT = $("rvTabTimeline"), tabS = $("rvTabSalon");
+  function showSalon(){
+    wrap.style.display = "";
+    frame.style.display = "none";
+    if(pager) pager.style.display = "none";
+    tabS.classList.add("on"); tabT.classList.remove("on");
+    openState = true; viewingSlot = null;
+    playToday();
+  }
+  function showTimeline(){
+    wrap.style.display = "none";
+    frame.style.display = "";
+    if(pager) pager.style.display = "";
+    tabT.classList.add("on"); tabS.classList.remove("on");
+    openState = false;
+    clearTimers();
+  }
+  tabS.addEventListener("click", showSalon);
+  tabT.addEventListener("click", showTimeline);
+  $("rvBtnArchive").addEventListener("click", ()=>{
+    const a=$("rvArchive");
+    if(!a.classList.contains("open")) buildArchive();
+    a.classList.toggle("open");
+  });
+  $("rvBtnNow").addEventListener("click", ()=>{
+    viewingSlot=null;
+    playToday();
+  });
+
+  currentSlot = salonToday();
+  setInterval(refreshCurrent, 30000);
 }
-currentSlot = globalSlotOf(jstNow());
-refreshCurrent();
-setInterval(refreshCurrent, 30000);
-scheduleTeaser();
+if(document.readyState==="loading") document.addEventListener("DOMContentLoaded", initSalonChat);
+else initSalonChat();
