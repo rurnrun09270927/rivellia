@@ -156,14 +156,15 @@ function renderHead(gs, skit){
   if(skit.topic.guest){ gc.style.display=""; gc.textContent = "お客さまからのお題（"+skit.topic.guest+"さんより）"; }
   else { gc.style.display="none"; gc.textContent=""; }
   $("rvSlotLabel").textContent = slotDateLabel(gs);
-  $("rvMembers").innerHTML = skit.members.map(c=>'<span class="rv-member"><span class="rv-av" style="background:'+c.color+'">'+c.initial+'</span>'+c.name+'（'+c.faction+'）</span>').join("");
+  $("rvMembers").innerHTML = skit.members.map(c=>'<span class="rv-member"><span class="rv-av" style="background:'+c.color+'">'+avInner(c)+'</span>'+c.name+'（'+c.faction+'）</span>').join("");
   const isPast = viewingSlot!==null && viewingSlot!==currentSlot;
   $("rvMode").style.display = isPast ? "" : "none";
   $("rvBtnNow").style.display = isPast ? "" : "none";
 }
+function avInner(c){ if(c.image){ const t=c.thumb||{x:50,y:50,s:100}; return '<img src="'+c.image+'" alt="" style="object-position:'+t.x+'% '+t.y+'%;transform:scale('+((t.s||100)/100)+');transform-origin:'+t.x+'% '+t.y+'%">'; } return c.initial; }
 function appendBeat(seg, beat){
   const m = document.createElement("div"); m.className="rv-msg";
-  m.innerHTML = '<span class="rv-av" style="background:'+beat.who.color+'">'+beat.who.initial+'</span><div class="rv-bub"><div class="rv-name">'+beat.who.name+'</div><div class="rv-text"></div></div>';
+  m.innerHTML = '<span class="rv-av" style="background:'+beat.who.color+'">'+avInner(beat.who)+'</span><div class="rv-bub"><div class="rv-name">'+beat.who.name+'</div><div class="rv-text"></div></div>';
   m.querySelector(".rv-text").textContent = beat.text;
   seg.appendChild(m);
 }

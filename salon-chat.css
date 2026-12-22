@@ -19,7 +19,8 @@
   .rv-meta{margin-top:3px;font-size:11px;color:var(--muted);display:flex;justify-content:space-between;gap:8px}
   .rv-members{display:flex;gap:5px;margin-top:7px;flex-wrap:wrap}
   .rv-member{display:inline-flex;align-items:center;gap:5px;font-size:11px;border:1px solid var(--line);border-radius:99px;padding:2px 8px 2px 3px}
-  .rv-av{width:20px;height:20px;border-radius:50%;display:inline-flex;align-items:center;justify-content:center;font-size:10.5px;font-weight:700;color:#fff;flex:0 0 auto}
+  .rv-av{width:20px;height:20px;border-radius:50%;display:inline-flex;align-items:center;justify-content:center;font-size:10.5px;font-weight:700;color:#fff;flex:0 0 auto;overflow:hidden}
+  .rv-av img{width:100%;height:100%;object-fit:cover;display:block}
   #rvBody{flex:1;overflow-y:auto;padding:12px;display:flex;flex-direction:column;gap:14px;background:#ede3cb;position:relative}
   .rv-segment{display:flex;flex-direction:column;gap:9px}
   .rv-divider{text-align:center;font-size:11px;color:var(--gold);margin:4px 0}
