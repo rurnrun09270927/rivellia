@@ -68,8 +68,11 @@ function topicForSlot(gs){
   }
   const cycle = Math.floor(gs/CYCLE), pos = ((gs%CYCLE)+CYCLE)%CYCLE;
   const deck = shuffled(TOPICS.map((_,i)=>i), 1000+cycle);
-  const t = TOPICS[deck[pos]];
-  const r = rng(5000+deck[pos]*131);
+  const hour = (((gs%6)+6)%6)*4;
+  let tIdx = deck[pos];
+  for(let k=0;k<CYCLE;k++){ const cand = TOPICS[deck[(pos+k)%CYCLE]]; if(!cand.hours || cand.hours.indexOf(hour)!==-1){ tIdx = deck[(pos+k)%CYCLE]; break; } }
+  const t = TOPICS[tIdx];
+  const r = rng(5000+tIdx*131);
   // 周が変わるたびに必ず別の題名へ進む（前の周と同じ題名を繰り返さない）
   const title = t.titles[(Math.floor(r()*t.titles.length)+cycle)%t.titles.length];
   return { cat:t.cat, count:t.count, title:title, cycle:cycle };
@@ -96,7 +99,8 @@ function participantsForSlot(gs){
 
 /* ===== スキットの組み立て（登録セリフをそのまま使います） ===== */
 function pickLine(cast, scene, seed){
-  const arr = (cast.lines && cast.lines[scene]) || [];
+  let arr = (cast.lines && cast.lines[scene]) || [];
+  if(!arr.length && scene.indexOf("greeting_")===0) arr = (cast.lines && cast.lines["greeting"]) || [];
   if(!arr.length) return null;
   return arr[Math.floor(rng(seed)()*arr.length) % arr.length];
 }
@@ -106,6 +110,7 @@ function topicLine(cast, cat, seed){
   if(cast.topics && cast.topics[cat]) return cast.topics[cat];
   return null;
 }
+function todOf(gs){ const h=(((gs%6)+6)%6)*4; return (h===20||h===0)?"night":(h===12||h===16)?"day":"morning"; }
 function buildSkit(gs){
   const topic = topicForSlot(gs);
   const members = participantsForSlot(gs);
@@ -121,17 +126,17 @@ function buildSkit(gs){
     const mini1 = shuffledCats[0], mini2 = shuffledCats[1] || shuffledCats[0];
     const owner1 = members.find(m=>m.topics && m.topics[mini1]) || A;
     const owner2 = members.find(m=>m.topics && m.topics[mini2] && m!==owner1) || members.find(m=>m.topics && m.topics[mini2]) || B;
-    push(A, pickLine(A,"greeting",seed+1));
+    push(A, pickLine(A,"greeting_"+todOf(gs),seed+1));
     push(B, pickLine(B,"question",seed+2) || pickLine(B,"aizuchi",seed+2));
     push(owner1, topicLine(owner1, mini1, seed+3));
     if(C) push(C, pickLine(C,"surprise",seed+4) || pickLine(C,"aizuchi",seed+4));
     push(owner2, topicLine(owner2, mini2, seed+5));
     push(A, pickLine(A,"joy",seed+6) || pickLine(A,"thanks",seed+6));
     if(C) push(C, pickLine(C,"tsukkomi",seed+7) || pickLine(C,"comfort",seed+7));
-    push(B, pickLine(B,"farewell",seed+8));
+    push(B, todOf(gs)==="night" ? pickLine(B,"farewell",seed+8) : pickLine(B,"aizuchi",seed+8));
     return { topic:topic, members:members, beats:beats };
   }
-  push(A, pickLine(A,"greeting",seed+1));
+  push(A, pickLine(A,"greeting_"+todOf(gs),seed+1));
   push(B, topicLine(B, topic.cat, seed+2));
   if(C) push(C, pickLine(C,"aizuchi",seed+3) || topicLine(C, topic.cat, seed+3));
   if(C) push(C, topicLine(C, topic.cat, seed+4));
@@ -140,7 +145,7 @@ function buildSkit(gs){
   push(A, topicLine(A, topic.cat, seed+7));
   if(D) push(D, pickLine(D,"joy",seed+8) || topicLine(D, topic.cat, seed+8));
   if(C) push(C, pickLine(C,"joy",seed+9) || pickLine(C,"thanks",seed+9));
-  push(B, pickLine(B,"farewell",seed+10));
+  push(B, todOf(gs)==="night" ? pickLine(B,"farewell",seed+10) : pickLine(B,"aizuchi",seed+10));
   return { topic:topic, members:members, beats:beats };
 }
 
