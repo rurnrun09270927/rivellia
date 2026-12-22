@@ -77,6 +77,14 @@ function topicLine(cast, cat, seed, used){
 }
 function buildSkit(sd, tod){
   const topic = topicForDay(sd);
+  // 会話スクリプトがある話題では、流れのある会話そのものを使う
+  const scripts = (typeof SCRIPTS!=="undefined" && SCRIPTS[topic.cat]) || null;
+  if(scripts && scripts.length){
+    const sc = scripts[((sd % scripts.length)+scripts.length)%scripts.length];
+    const beats = sc.map(p=>({who:byId[p[0]], text:p[1]})).filter(b=>b.who);
+    const seen = []; beats.forEach(b=>{ if(seen.indexOf(b.who)===-1) seen.push(b.who); });
+    return { topic:topic, members:seen, beats:beats };
+  }
   const members = participantsForDay(sd, topic);
   const A = members[0], B = members[1] || members[0], C = members[2], D = members[3];
   const seed = 7000 + sd*13;
