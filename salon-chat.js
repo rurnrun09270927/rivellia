@@ -22,17 +22,6 @@
     </div>
     <div id="rvArchive"></div>
     <div id="rvBody"></div>
-    <div id="rvGuestBar">
-      <div class="row">
-        <input id="rvGuestName" type="text" maxlength="20" placeholder="お客さまのお名前（任意）">
-        <button class="rv-gbtn" id="rvBtnJoin" type="button">サロンに入る</button>
-      </div>
-      <div class="row">
-        <input id="rvQuestion" type="text" maxlength="100" placeholder="サイトやイベントへの質問をどうぞ">
-        <button class="rv-gbtn" id="rvBtnAsk" type="button">質問する</button>
-      </div>
-      <div class="rv-gnote">お名前と質問は、この端末の中だけのものです。外へは送信されません。</div>
-    </div>
     <div class="rv-foot"><span>キャラ同士が勝手にお話ししています</span><span id="rvFootRight"></span></div>
   </div>
   <button id="rvFab" type="button" aria-label="サロン通信を開く"><span class="initial">ル</span><span class="label">SALON</span><span class="dot" id="rvDot"></span></button>
@@ -290,63 +279,6 @@ $("rvBtnNow").addEventListener("click", ()=>{
   viewingSlot=null;
   playToday();
 });
-/* ===== お客さま参加（この端末の中だけ・送信なし） ===== */
-let guestName = "", guestReplyIdx = 0;
-function guestDisplayName(){ return guestName || "お客さま"; }
-function appendGuestBeat(text){
-  const body = $("rvBody");
-  const m = document.createElement("div"); m.className="rv-msg guest";
-  m.innerHTML = '<span class="rv-av" style="background:#5a5348">客</span><div class="rv-bub"><div class="rv-name"></div><div class="rv-text"></div></div>';
-  m.querySelector(".rv-name").textContent = guestDisplayName();
-  m.querySelector(".rv-text").textContent = text;
-  body.appendChild(m); body.scrollTop = body.scrollHeight;
-}
-function appendSystemNote(text){
-  const body = $("rvBody");
-  const d = document.createElement("div"); d.className="rv-divider";
-  const s = document.createElement("span"); s.textContent = text; d.appendChild(s);
-  body.appendChild(d); body.scrollTop = body.scrollHeight;
-}
-function castReply(scene, seed){
-  const members = window.__rvMembers && window.__rvMembers.length ? window.__rvMembers : CAST;
-  const order = members.slice(guestReplyIdx % members.length).concat(members.slice(0, guestReplyIdx % members.length));
-  guestReplyIdx++;
-  const fallbacks = { guest_clap:["guest_clap","thanks"], guest_praise:["guest_praise","shy","thanks"], guest_gift:["guest_gift","joy","thanks"], guest_call:["guest_call","greeting"] };
-  const scenes = fallbacks[scene] || [scene];
-  for(const who of order){
-    for(const sc of scenes){
-      const line = pickLine(who, sc, seed + who.id.length);
-      if(line){
-        const body = $("rvBody");
-        const ty = document.createElement("div"); ty.className="rv-typing";
-        ty.innerHTML = who.name+' が入力中 <span class="rv-dots"><i></i><i></i><i></i></span>';
-        body.appendChild(ty); body.scrollTop = body.scrollHeight;
-        setTimeout(()=>{ ty.remove(); appendBeat(body, {who:who, text:line}); body.scrollTop = body.scrollHeight; }, 1100);
-        return;
-      }
-    }
-  }
-}
-$("rvBtnJoin").addEventListener("click", ()=>{
-  guestName = $("rvGuestName").value.trim();
-  appendSystemNote(guestDisplayName()+"さんがサロンに来ました");
-  castReply("guest_call", Date.now() % 100000);
-});
-function askQuestion(){
-  const inp = $("rvQuestion"); const q = inp.value.trim(); if(!q) return; inp.value = "";
-  appendGuestBeat(q);
-  let best = null, bestLen = 0;
-  FAQ.forEach(e=>{ e.keys.forEach(k=>{ if(q.indexOf(k)!==-1 && k.length>bestLen){ best = e; bestLen = k.length; } }); });
-  const answer = best ? best.answer : FAQ_FALLBACK;
-  const who = (best && best.by && byId[best.by]) || CAST[0];
-  const body = $("rvBody");
-  const ty = document.createElement("div"); ty.className = "rv-typing";
-  ty.innerHTML = who.name + ' が入力中 <span class="rv-dots"><i></i><i></i><i></i></span>';
-  body.appendChild(ty); body.scrollTop = body.scrollHeight;
-  setTimeout(()=>{ ty.remove(); appendBeat(body, {who:who, text:answer}); body.scrollTop = body.scrollHeight; }, 1100);
-}
-$("rvBtnAsk").addEventListener("click", askQuestion);
-$("rvQuestion").addEventListener("keydown", e=>{ if(e.key==="Enter") askQuestion(); });
 $("rvTeaser").addEventListener("click", ()=>{ if(!openState) $("rvFab").click(); });
 
 function scheduleTeaser(){
