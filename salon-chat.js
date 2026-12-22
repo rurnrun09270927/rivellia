@@ -281,7 +281,7 @@ function initSalonChat(){
     </div>
     <div id="rvArchive"></div>
     <div id="rvBody"></div>
-    <div class="rv-foot"><span>キャラ同士が勝手にお話ししています</span><span id="rvFootRight"></span></div>
+    <div class="rv-foot"><span></span><span id="rvFootRight"></span></div>
   </div>
 </div>`;
   frame.parentElement.insertBefore(wrap, frame);
