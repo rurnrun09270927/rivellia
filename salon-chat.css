@@ -38,7 +38,7 @@
   .rv-foot{padding:8px 12px;border-top:1px solid var(--line);font-size:11px;color:var(--muted);display:flex;justify-content:space-between;align-items:center;background:var(--panel)}
   #rvGuestBar{border-top:1px solid var(--line);background:var(--panel);padding:8px 10px;display:flex;flex-direction:column;gap:7px}
   #rvGuestBar .row{display:flex;gap:6px;align-items:center}
-  #rvGuestName{flex:1;min-width:0;background:#fffdf7;border:1px solid var(--line);border-radius:8px;color:var(--text);padding:6px 8px;font-size:12.5px;font-family:inherit}
+  #rvGuestName,#rvQuestion{flex:1;min-width:0;background:#fffdf7;border:1px solid var(--line);border-radius:8px;color:var(--text);padding:6px 8px;font-size:12.5px;font-family:inherit}
   .rv-gbtn{background:var(--panel2);color:var(--gold2);border:1px solid var(--line);border-radius:8px;font-size:11.5px;padding:5px 10px;cursor:pointer;font-family:inherit;white-space:nowrap}
   .rv-gbtn:hover{border-color:var(--gold)}
   .rv-gnote{font-size:10.5px;color:var(--muted)}
