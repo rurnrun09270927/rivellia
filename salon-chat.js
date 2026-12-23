@@ -75,11 +75,12 @@ function topicLine(cast, cat, seed, used){
   }
   return v[0];
 }
-function buildSkit(sd, tod){
+function buildSkit(sd, tod){ /* 新キャラのデビュー：指定した日は、そのキャラが登場する会話を優先して出す */ if(typeof SALON_DEBUT!=="undefined" && SALON_DEBUT && SALON_DEBUT.day===sd){ const dt = TOPICS.find(x=>x.cat===SALON_DEBUT.cat); const dscr = (typeof SCRIPTS!=="undefined" && SCRIPTS[SALON_DEBUT.cat] || [])[SALON_DEBUT.script]; if(dt && dscr){ const dtopic = { cat:dt.cat, title:dt.titles[((sd % dt.titles.length)+dt.titles.length)%dt.titles.length] }; const dbeats = dscr.map(p=>({who:byId[p[0]], text:p[1]})).filter(b=>b.who); const dseen = []; dbeats.forEach(b=>{ if(dseen.indexOf(b.who)===-1) dseen.push(b.who); }); return { topic:dtopic, members:dseen, beats:dbeats }; } }
   const topic = topicForDay(sd);
   // 会話スクリプトがある話題では、流れのある会話そのものを使う
   const scripts = (typeof SCRIPTS!=="undefined" && SCRIPTS[topic.cat]) || null;
   if(scripts && scripts.length){
+     
     const sc = scripts[((sd % scripts.length)+scripts.length)%scripts.length];
     const beats = sc.map(p=>({who:byId[p[0]], text:p[1]})).filter(b=>b.who);
     const seen = []; beats.forEach(b=>{ if(seen.indexOf(b.who)===-1) seen.push(b.who); });
