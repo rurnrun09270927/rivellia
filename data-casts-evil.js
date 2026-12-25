@@ -1,4 +1,4 @@
-window.RIVELLIA_SPLIT_VERSION = 1793670000000;
+window.RIVELLIA_SPLIT_VERSION = 1798192860121;
 window.RIVELLIA_CASTS_EVIL = [
   {
     "id": "cast-01-2769",
@@ -781,5 +781,43 @@ window.RIVELLIA_CASTS_EVIL = [
     "serviceStyle": "",
     "favoriteTopics": [],
     "ngItems": []
+  },
+  {
+    "id": "cast-55",
+    "no": 55,
+    "name": "あまね",
+    "fullName": "あまね",
+    "subName": "",
+    "romaji": "ENTRY No.55 / ACTOR: kuruse",
+    "actor": "kuruse",
+    "factionId": "faction_b",
+    "categoryName": "悪",
+    "rawFaction": "悪",
+    "title": "No.55｜悪｜演者：kuruse",
+    "quote": "「君を足から…お腹から…頭まで…おいし～く………食べちゃうからネ♡　‥‥アハハッ！なんてねぇ～♡」",
+    "xUrl": "https://x.com/kurusen1236",
+    "shortBio": "女性の体をしながら、性別はどちらでもない、ずっと空腹に満たされない悪役。\nかつてパンケーキを出す魔法少女に消されかけ、逃げ延びたものの、その膨大な魔力と甘い匂いの副作用で、白と黒の目と、浄化の痕が残る片腕を宿すようになりました。",
+    "image": "images/casts-evil/0e05f2dc7bf61ded.jpg",
+    "detailImage": "images/casts-evil/83ab32a272543c11.jpg",
+    "thumbPosX": 50,
+    "thumbPosY": 25,
+    "thumbScale": 100,
+    "tags": [
+      "No.55",
+      "悪",
+      "演者:kuruse"
+    ],
+    "story": [
+      "女性の体をしながら、性別はどちらでもない、ずっと空腹に満たされない悪役。",
+      "かつてパンケーキを出す魔法少女に消されかけ、逃げ延びたものの、その膨大な魔力と甘い匂いの副作用で、白と黒の目と、浄化の痕が残る片腕を宿すようになりました。",
+      "ルルとの契約で「食べる」ことを制限され、代わりに会話と距離の近さで満たされようとするあまね。",
+      "基本は低めのテンションでゆるく、ふわっと優しく話しかけてきますが、その価値観は完全な捕食者。すべてを「おいしそうかどうか」で見ている怖さも、どうかお楽しみください。",
+      "パンケーキの魔法少女を一緒に探す旅のお供に、そして永遠に満たされない渇きを共有する眷属に、君もなってみませんか。"
+    ],
+    "serviceStyle": "段々近距離になったり、急に離れたりする。",
+    "favoriteTopics": [],
+    "ngItems": [
+      "この世界の食べ物を知らないため、言われても「何それ？」という顔や態度をする"
+    ]
   }
 ];
