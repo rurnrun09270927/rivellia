@@ -1,5 +1,45 @@
-window.RIVELLIA_SPLIT_VERSION = 1798199085468;
+window.RIVELLIA_SPLIT_VERSION = 1798333698916;
 window.RIVELLIA_REPORTS_DATA = [
+  {
+    "id": "2026-12-25-report-38dea",
+    "date": "2026.12.25",
+    "title": "聖夜に集う星明かり、笑顔で満ちたクリスマスのサロン",
+    "category": "営業記録",
+    "markdownSource": "content/reports/2026-12-25-report-38dea.md",
+    "casts": [
+      "ルル",
+      "音沙汰アリカ",
+      "シルヴィ",
+      "あまね",
+      "ファム",
+      "クチナシ",
+      "ヴォイニッチ",
+      "リンドウ"
+    ],
+    "images": [
+      "images/reports/521ecf8b90d9dd55.jpg",
+      "images/reports/e2652bca412d37c5.jpg",
+      "images/reports/221c86cc95470088.jpg",
+      "images/reports/da99a0e2602c548f.jpg",
+      "images/reports/7518ddb14ece0903.jpg",
+      "images/reports/55eea85870ca7d24.jpg",
+      "images/reports/54e827ff6a744612.jpg",
+      "images/reports/6d0180ae202c2c29.jpg",
+      "images/reports/19215306a09d54ab.jpg",
+      "images/reports/22f127374e2eb391.jpg",
+      "images/reports/ea1129d1ea2b7c77.jpg"
+    ],
+    "summary": "今夜も夜想曲サロン《Rivellia》へお越しいただき、誠にありがとうございました。ルルです。",
+    "body": [
+      "今夜も夜想曲サロン《Rivellia》へお越しいただき、誠にありがとうございました。ルルです。",
+      "今宵はクリスマスの夜でした。星明かりの窓辺に魔法少女と悪、中立の皆が集い、あちこちのソファで穏やかな語らいが広がっておりました。",
+      "並んで撮った記念の一枚、営業の合間にこぼれた笑い声、静かに向かい合う穏やかな時間――どれも、この聖夜だけのかけがえのないひとときです。",
+      "今夜から新しい仲間も加わり、サロンはまた少し賑やかになりました。その笑顔に、私もそっと心が温かくなります。",
+      "今年も一年、Rivelliaへ足を運んでくださり、誠にありがとうございました。来年も、皆様にとって穏やかで温かい夜の場所でありますように。",
+      "また次の夜も、あなたのお越しを心よりお待ちしておりますね。"
+    ],
+    "gallery": []
+  },
   {
     "id": "2026-12-18-report-03491",
     "date": "2026.12.18",
