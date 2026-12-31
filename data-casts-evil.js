@@ -1,4 +1,4 @@
-window.RIVELLIA_SPLIT_VERSION = 1798333698916;
+window.RIVELLIA_SPLIT_VERSION = 1798696635576;
 window.RIVELLIA_CASTS_EVIL = [
   {
     "id": "cast-01-2769",
@@ -15,10 +15,10 @@ window.RIVELLIA_CASTS_EVIL = [
     "quote": "「……ふふ。闇に惹かれて迷い込んだの？ 逃げ道なら、とうに塞いであげたけれど。」",
     "xUrl": "https://x.com/runrunnakngaru",
     "shortBio": "中立の案内役であるルルから分かたれた影の側面。\nサロンを訪れる悪の住人たちの気高さ、残酷さ、そして甘美な孤独に深く魅せられ、自らも黒の帳（とばり）に身を委ねるようになった。\n物静かで落ち着いた口調を崩さず、常に冷ややかな",
-    "image": "images/casts-evil/3dfbbd52113e49ee.jpg",
-    "detailImage": "images/casts-evil/c4b8ce0e783e2c61.jpg",
+    "image": "images/casts-evil/65cdbcc0f81267d1.jpg",
+    "detailImage": "images/casts-evil/d120f4c02a3f25b0.jpg",
     "thumbPosX": 50,
-    "thumbPosY": 15,
+    "thumbPosY": 50,
     "thumbScale": 100,
     "tags": [
       "No.01",
