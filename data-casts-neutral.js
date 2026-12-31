@@ -15,7 +15,7 @@ window.RIVELLIA_CASTS_NEUTRAL = [
     "quote": "「今夜は、どんな理由でここへ？」",
     "xUrl": "https://x.com/runrunnakngaru",
     "shortBio": "魔法少女と悪が同じ夜に集う、ノクターンサロン《Rivellia》のオーナー。\n光が正しいわけでもなく、闇が間違っているわけでもない。\nここでは、それぞれの在り方が\nただ“夜”として並び立つ。\n誰かを選ぶことも、裁くことも",
-    "image": "images/casts-neutral/d2558726589c9445.jpg",
+    "image": "images/casts-neutral/7478469ac22a90f6.jpg",
     "tags": [
       "No.01",
       "中立",
@@ -30,8 +30,8 @@ window.RIVELLIA_CASTS_NEUTRAL = [
     "favoriteTopics": [],
     "ngItems": [],
     "detailImage": "images/casts-neutral/fbd7e2f5b0f6e930.jpg",
-    "thumbPosX": 50,
-    "thumbPosY": 50,
+    "thumbPosX": 25,
+    "thumbPosY": 23,
     "thumbScale": 100
   },
   {
